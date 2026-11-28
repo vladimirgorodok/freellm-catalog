@@ -21,9 +21,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.FileOpen
-import androidx.compose.material.icons.rounded.Paste
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -278,7 +278,7 @@ private fun ImportTab(vm: AppViewModel) {
                 },
                 modifier = Modifier.weight(1f),
             ) {
-                Icon(Icons.Rounded.Paste, null, Modifier.height(18.dp)); Spacer(Modifier.width(6.dp)); Text("Вставить")
+                Icon(Icons.Rounded.ContentPaste, null, Modifier.height(18.dp)); Spacer(Modifier.width(6.dp)); Text("Вставить")
             }
             OutlinedButton(
                 onClick = { fileLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },

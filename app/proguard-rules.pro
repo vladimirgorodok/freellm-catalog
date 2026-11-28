@@ -1,4 +1,4 @@
-# Keep kotlinx.serialization generated serializers
+# kotlinx.serialization
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.**
 -keepclassmembers class **$$serializer { *; }
@@ -6,3 +6,9 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 -keep,includedescriptorclasses class co.freellm.freeaikeys.**$$serializer { *; }
+
+# Data model classes used by (de)serialization
+-keep class co.freellm.freeaikeys.data.** { *; }
+
+# Compose
+-dontwarn androidx.compose.**
