@@ -46,6 +46,7 @@ fun MoreScreen(
     val context = LocalContext.current
     val providers by vm.providers.collectAsState()
     val keys by vm.keys.collectAsState()
+    val models by vm.models.collectAsState()
 
     Column(Modifier.fillMaxSize()) {
         Card(
@@ -58,7 +59,7 @@ fun MoreScreen(
                 Text("Free AI Keys", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.size(4.dp))
                 Text(
-                    "${providers.size} провайдеров · ${vm.models.size} моделей · ${keys.size} ключей",
+                    "${providers.size} провайдеров · ${models.size} моделей · ${keys.size} ключей",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

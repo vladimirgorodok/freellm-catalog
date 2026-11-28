@@ -33,5 +33,6 @@ class MainActivity : ComponentActivity() {
             }
         }
         vm.maybeAutoCheckUpdates()
+        vm.maybeAutoRefreshCatalog()
     }
 }

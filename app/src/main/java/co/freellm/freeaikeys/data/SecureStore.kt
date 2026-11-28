@@ -113,4 +113,12 @@ class LocalStore(context: Context, private val json: kotlinx.serialization.json.
     var lastCatalogVersion: String
         get() = prefs.getString("lastCatalogVersion", "") ?: ""
         set(v) = prefs.edit().putString("lastCatalogVersion", v).apply()
+
+    var catalogVersion: Int
+        get() = prefs.getInt("catalogVersion", 1)
+        set(v) = prefs.edit().putInt("catalogVersion", v).apply()
+
+    var lastCatalogCheck: Long
+        get() = prefs.getLong("lastCatalogCheck", 0L)
+        set(v) = prefs.edit().putLong("lastCatalogCheck", v).apply()
 }

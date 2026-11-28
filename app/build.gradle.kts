@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("io.github.takahirom.roborazzi")
 }
 
 import java.util.Properties
@@ -20,10 +21,11 @@ android {
         applicationId = "co.freellm.freeaikeys"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         vectorDrawables { useSupportLibrary = true }
         buildConfigField("String", "UPDATE_REPO", "\"vladimirgorodok/freellm-catalog\"")
+        buildConfigField("String", "CATALOG_BASE_URL", "\"https://raw.githubusercontent.com/vladimirgorodok/freellm-catalog/main/catalog\"")
     }
 
     signingConfigs {
@@ -68,6 +70,31 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
+}
+
+// Robolectric normally downloads a large android-all jar on first run. When the
+// dependency directory is supplied, run fully offline against a pre-fetched copy:
+//   ./gradlew :app:recordRoborazziDebug -ProbolectricDependencyDir=/path/to/deps
+val robolectricDependencyDir = project.findProperty("robolectricDependencyDir") as String?
+// Screenshot tests need Robolectric native graphics (Linux x86_64 / macOS). Keep
+// them out of the regular test tasks; they run only for Roborazzi tasks.
+val roborazziTaskRequested = gradle.startParameter.taskNames.any { it.contains("Roborazzi") }
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    if (robolectricDependencyDir != null) {
+        systemProperty("robolectric.offline", "true")
+        systemProperty("robolectric.dependency.dir", robolectricDependencyDir)
+    }
+    if (!roborazziTaskRequested) {
+        filter {
+            excludeTestsMatching("*ScreenshotTest")
+            isFailOnNoMatchingTests = false
+        }
+    }
 }
 
 dependencies {
@@ -87,4 +114,15 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // Screenshot tests (JVM, Robolectric + Roborazzi) for README images
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation("androidx.test.ext:junit:1.2.1")
+    testImplementation(platform("androidx.compose:compose-bom:2024.10.01"))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.32.2")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.32.2")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -52,8 +52,10 @@ fun ModelDetailScreen(
     val context = LocalContext.current
     val providers by vm.providers.collectAsState()
     val keys by vm.keys.collectAsState()
+    val allModels by vm.models.collectAsState()
+    val announcements by vm.announcements.collectAsState()
     val provider = providers.firstOrNull { it.id == platform }
-    val model = remember(platform, modelId) { vm.models.firstOrNull { it.platform == platform && it.modelId == modelId } }
+    val model = remember(platform, modelId, allModels) { allModels.firstOrNull { it.platform == platform && it.modelId == modelId } }
     val savedKey = keys.firstOrNull { it.providerId == platform }
 
     if (model == null) {
@@ -61,8 +63,8 @@ fun ModelDetailScreen(
         return
     }
 
-    val notes = remember(platform) {
-        vm.announcements.filter { it.body.contains(modelId, true) || it.body.contains(platform, true) }.take(4)
+    val notes = remember(platform, announcements) {
+        announcements.filter { it.body.contains(modelId, true) || it.body.contains(platform, true) }.take(4)
     }
 
     DetailScaffold(title = model.displayName.ifBlank { model.modelId }, onBack = onBack) { padding ->
@@ -101,7 +103,12 @@ fun ModelDetailScreen(
                             Tag("ctx ${Util.formatContext(model.contextWindow)}", MaterialTheme.colorScheme.onSurfaceVariant)
                             if (model.supportsVision == true) Tag("Vision", MaterialTheme.colorScheme.secondary)
                             if (model.supportsTools == true) Tag("Tools", MaterialTheme.colorScheme.tertiary)
-                            if (model.kind == "audio") Tag("Аудио", MaterialTheme.colorScheme.tertiary)
+                            when (model.kind) {
+                                "audio" -> Tag("Аудио", MaterialTheme.colorScheme.tertiary)
+                                "image" -> Tag("Изображение", MaterialTheme.colorScheme.tertiary)
+                                "video" -> Tag("Видео", MaterialTheme.colorScheme.tertiary)
+                                "embedding" -> Tag("Эмбеддинг", MaterialTheme.colorScheme.secondary)
+                            }
                         }
                     }
                 }
@@ -112,6 +119,15 @@ fun ModelDetailScreen(
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
                         InfoRow("ID модели", model.modelId)
+                        InfoRow("Тип", when (model.kind) {
+                            "audio" -> "Аудио"
+                            "image" -> "Изображение"
+                            "video" -> "Видео"
+                            "embedding" -> "Эмбеддинг"
+                            "gateway" -> "Шлюз"
+                            "safety" -> "Безопасность"
+                            else -> "Чат"
+                        })
                         InfoRow("Провайдер", provider?.name ?: platform)
                         InfoRow("Контекст", Util.formatContext(model.contextWindow))
                         InfoRow("Квота", model.monthlyTokenBudget ?: "—")
@@ -174,7 +190,7 @@ fun ModelDetailScreen(
                             }
                             if (provider != null) {
                                 OutlinedButton(onClick = { onOpenProvider(provider.id) }) {
-                                    Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp))
+                                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp))
                                     Spacer(Modifier.width(6.dp))
                                     Text("Провайдер")
                                 }

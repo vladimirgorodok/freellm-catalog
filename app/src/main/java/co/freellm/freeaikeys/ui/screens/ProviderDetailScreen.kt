@@ -18,7 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -66,8 +66,10 @@ fun ProviderDetailScreen(
     val context = LocalContext.current
     val providers by vm.providers.collectAsState()
     val keys by vm.keys.collectAsState()
+    val allModels by vm.models.collectAsState()
+    val announcements by vm.announcements.collectAsState()
     val provider: Provider? = providers.firstOrNull { it.id == providerId }
-    val models = remember(providerId) { vm.modelsFor(providerId) }
+    val models = remember(providerId, allModels) { allModels.filter { it.platform == providerId } }
     val savedKey = keys.firstOrNull { it.providerId == providerId }
     var showKeyDialog by remember { mutableStateOf(false) }
     var showKey by remember { mutableStateOf(false) }
@@ -77,8 +79,8 @@ fun ProviderDetailScreen(
         return
     }
 
-    val relatedNotes = remember(providerId) {
-        vm.announcements.filter {
+    val relatedNotes = remember(providerId, announcements) {
+        announcements.filter {
             it.body.contains(provider.name, true) ||
                     it.body.contains("'${provider.id}'", true) ||
                     it.title.contains(provider.name, true)
@@ -91,7 +93,7 @@ fun ProviderDetailScreen(
         actions = {
             if (provider.keyUrl.isNotBlank()) {
                 IconButton(onClick = { Util.openUrl(context, provider.keyUrl) }) {
-                    Icon(Icons.Rounded.OpenInNew, contentDescription = "Получить ключ")
+                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Получить ключ")
                 }
             }
         },
@@ -121,6 +123,7 @@ fun ProviderDetailScreen(
                                         "gateway" -> Tag("шлюз")
                                         "search" -> Tag("поиск", MaterialTheme.colorScheme.secondary)
                                         "media" -> Tag("медиа", MaterialTheme.colorScheme.tertiary)
+                                        "embed" -> Tag("эмбеддинги", MaterialTheme.colorScheme.secondary)
                                         else -> Tag("чат")
                                     }
                                     if (provider.keyless) Tag("без ключа", MaterialTheme.colorScheme.tertiary)
@@ -182,7 +185,7 @@ fun ProviderDetailScreen(
                                     onClick = { Util.openUrl(context, provider.keyUrl) },
                                     modifier = Modifier.weight(1f),
                                 ) {
-                                    Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp))
+                                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp))
                                     Spacer(Modifier.width(6.dp))
                                     Text("Получить ключ")
                                 }

@@ -16,7 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -115,7 +115,7 @@ fun AboutScreen(vm: AppViewModel, onBack: () -> Unit) {
                                         onClick = { vm.downloadUpdate(s.info) },
                                         enabled = s.info.apkUrl.isNotBlank(),
                                     ) {
-                                        Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp))
+                                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp))
                                         Spacer(Modifier.width(6.dp))
                                         Text("Скачать и установить")
                                     }
@@ -159,7 +159,7 @@ fun AboutScreen(vm: AppViewModel, onBack: () -> Unit) {
                             onClick = { Util.openUrl(context, repoUrl) },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp))
+                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text("Репозиторий на GitHub")
                         }
@@ -168,7 +168,7 @@ fun AboutScreen(vm: AppViewModel, onBack: () -> Unit) {
                             onClick = { Util.openUrl(context, "https://github.com/${BuildConfig.UPDATE_REPO}/releases") },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Icon(Icons.Rounded.OpenInNew, null, Modifier.size(18.dp))
+                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text("Все релизы")
                         }

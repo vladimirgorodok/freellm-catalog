@@ -276,6 +276,18 @@
   "icon": ""
  },
  {
+  "id": "experiential",
+  "name": "Experiential Labs",
+  "description": "500 free credits/month (~$5); $1 card verify",
+  "baseUrl": "",
+  "keyUrl": "",
+  "placeholder": "",
+  "color": "#f59e0b",
+  "category": "chat",
+  "keyless": false,
+  "icon": ""
+ },
+ {
   "id": "firecrawl",
   "name": "Firecrawl Search",
   "description": "",
@@ -324,6 +336,18 @@
   "icon": ""
  },
  {
+  "id": "freetts",
+  "name": "FreeTTS",
+  "description": "Personal BYOK TTS; monthly allowance, watermark",
+  "baseUrl": "",
+  "keyUrl": "https://freetts.org/developers",
+  "placeholder": "",
+  "color": "#10b981",
+  "category": "media",
+  "keyless": false,
+  "icon": ""
+ },
+ {
   "id": "github",
   "name": "GitHub Models",
   "description": "Frontier models with a GitHub PAT",
@@ -351,7 +375,7 @@
   "id": "google",
   "name": "Google AI Studio",
   "description": "Gemini + Gemma, permanent free tier",
-  "baseUrl": "",
+  "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
   "keyUrl": "https://aistudio.google.com/apikey",
   "placeholder": "AIza…",
   "color": "#4285f4",
@@ -552,6 +576,18 @@
   "icon": ""
  },
  {
+  "id": "mistral",
+  "name": "Mistral",
+  "description": "Free mode monthly API credits; Codestral, Ministral",
+  "baseUrl": "https://api.mistral.ai/v1",
+  "keyUrl": "https://console.mistral.ai/api-keys",
+  "placeholder": "",
+  "color": "#ff7000",
+  "category": "chat",
+  "keyless": false,
+  "icon": ""
+ },
+ {
   "id": "modelscope",
   "name": "ModelScope",
   "description": "2000 req/day; needs Alibaba Cloud cn binding",
@@ -720,6 +756,18 @@
   "icon": ""
  },
  {
+  "id": "pinecone",
+  "name": "Pinecone",
+  "description": "Free embeddings; 5M tokens/mo per model",
+  "baseUrl": "https://api.pinecone.io",
+  "keyUrl": "https://app.pinecone.io",
+  "placeholder": "",
+  "color": "#0ea5e9",
+  "category": "embed",
+  "keyless": false,
+  "icon": ""
+ },
+ {
   "id": "plugsky",
   "name": "Plugsky",
   "description": "",
@@ -783,7 +831,7 @@
   "id": "rime",
   "name": "Rime",
   "description": "",
-  "baseUrl": "",
+  "baseUrl": "https://users.rime.ai/v1",
   "keyUrl": "https://app.rime.ai",
   "placeholder": "",
   "color": "#e96847",
@@ -888,6 +936,18 @@
   "icon": ""
  },
  {
+  "id": "speechify",
+  "name": "Speechify",
+  "description": "500K free TTS characters/month; Simba voices",
+  "baseUrl": "",
+  "keyUrl": "https://speechify.ai/pricing",
+  "placeholder": "",
+  "color": "#2563eb",
+  "category": "media",
+  "keyless": false,
+  "icon": ""
+ },
+ {
   "id": "speka",
   "name": "Speka",
   "description": "",
@@ -934,6 +994,18 @@
   "category": "gateway",
   "keyless": false,
   "icon": "unorouter"
+ },
+ {
+  "id": "varosity",
+  "name": "Varosity",
+  "description": "$0.10/day shared media credits; image, TTS, video",
+  "baseUrl": "",
+  "keyUrl": "https://varosity.ai/pricing",
+  "placeholder": "",
+  "color": "#8b5cf6",
+  "category": "media",
+  "keyless": false,
+  "icon": ""
  },
  {
   "id": "volcengine",

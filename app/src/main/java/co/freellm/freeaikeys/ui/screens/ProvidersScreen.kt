@@ -51,6 +51,7 @@ private val filters = listOf(
     "gateway" to "Шлюзы",
     "search" to "Поиск",
     "media" to "Медиа",
+    "embed" to "Эмбеддинги",
     "keyless" to "Без ключа",
     "saved" to "С ключом",
 )
@@ -75,6 +76,7 @@ fun ProvidersScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
             "gateway" -> p.category == "gateway"
             "search" -> p.category == "search"
             "media" -> p.category == "media"
+            "embed" -> p.category == "embed"
             "keyless" -> p.keyless
             "saved" -> p.id in keyProviderIds
             else -> true
@@ -178,6 +180,7 @@ fun ProviderCard(provider: Provider, hasKey: Boolean, onClick: () -> Unit) {
                         "gateway" -> Tag("шлюз")
                         "search" -> Tag("поиск", MaterialTheme.colorScheme.secondary)
                         "media" -> Tag("медиа", MaterialTheme.colorScheme.tertiary)
+                        "embed" -> Tag("эмбеддинги", MaterialTheme.colorScheme.secondary)
                         else -> Tag("чат")
                     }
                     if (provider.keyless) Tag("без ключа", MaterialTheme.colorScheme.tertiary)

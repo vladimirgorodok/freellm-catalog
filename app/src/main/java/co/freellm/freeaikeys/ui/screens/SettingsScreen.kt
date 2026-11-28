@@ -14,6 +14,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.freellm.freeaikeys.AppViewModel
+import co.freellm.freeaikeys.CatalogState
 import co.freellm.freeaikeys.ui.DetailScaffold
 import co.freellm.freeaikeys.ui.InfoRow
 
@@ -39,6 +41,8 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val autoCheck by vm.autoCheckUpdates.collectAsState()
     val keys by vm.keys.collectAsState()
     val providers by vm.providers.collectAsState()
+    val models by vm.models.collectAsState()
+    val catalogState by vm.catalogState.collectAsState()
     var confirmDelete by remember { mutableStateOf(false) }
 
     DetailScaffold(title = "Настройки", onBack = onBack) { padding ->
@@ -90,10 +94,58 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                     Column(Modifier.padding(16.dp)) {
+                        Text("Каталог данных", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "Провайдеры, модели и лимиты · источник: ${vm.catalogSource}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        when (val s = catalogState) {
+                            is CatalogState.Refreshing -> {
+                                Text("Обновляем каталог…", style = MaterialTheme.typography.bodySmall)
+                                Spacer(Modifier.height(8.dp))
+                                LinearProgressIndicator(Modifier.fillMaxWidth())
+                            }
+                            is CatalogState.Updated -> Text(
+                                "✓ Каталог обновлён: ${s.providers} провайдеров, ${s.models} моделей (v${s.version}).",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            is CatalogState.UpToDate -> Text(
+                                "✓ Каталог уже актуален.",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            is CatalogState.Failed -> Text(
+                                s.message,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                            else -> Text(
+                                "Каталог обновляется автоматически раз в сутки.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = { vm.refreshCatalog(manual = true) },
+                            enabled = catalogState !is CatalogState.Refreshing,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Обновить каталог")
+                        }
+                    }
+                }
+            }
+
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Column(Modifier.padding(16.dp)) {
                         Text("Данные", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(8.dp))
                         InfoRow("Провайдеров", providers.size.toString())
-                        InfoRow("Моделей", vm.models.size.toString())
+                        InfoRow("Моделей", models.size.toString())
                         InfoRow("Сохранённых ключей", keys.size.toString())
                         InfoRow("Хранилище", "Зашифровано (AES-256-GCM)")
                         Spacer(Modifier.height(12.dp))

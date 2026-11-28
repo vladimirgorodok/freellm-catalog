@@ -47,6 +47,9 @@ private val modelFilters = listOf(
     "vision" to "Vision",
     "tools" to "Tools",
     "audio" to "Аудио",
+    "image" to "Изображения",
+    "video" to "Видео",
+    "embed" to "Эмбеддинги",
     "big" to "Большой контекст",
     "free" to "С квотой",
 )
@@ -65,14 +68,15 @@ fun ModelsScreen(
     onOpenProvider: (String) -> Unit,
 ) {
     val providers by vm.providers.collectAsState()
+    val models by vm.models.collectAsState()
     val providerMap = remember(providers) { providers.associateBy { it.id } }
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf("all") }
     var sort by remember { mutableStateOf("rank") }
 
-    val filtered = remember(query, filter, sort, providers) {
+    val filtered = remember(query, filter, sort, providers, models) {
         val q = query.trim().lowercase()
-        vm.models.asSequence().filter { m ->
+        models.asSequence().filter { m ->
             val matchesQuery = q.isEmpty() ||
                     m.modelId.lowercase().contains(q) ||
                     m.displayName.lowercase().contains(q) ||
@@ -81,6 +85,9 @@ fun ModelsScreen(
                 "vision" -> m.supportsVision == true
                 "tools" -> m.supportsTools == true
                 "audio" -> m.kind == "audio"
+                "image" -> m.kind == "image"
+                "video" -> m.kind == "video"
+                "embed" -> m.kind == "embedding"
                 "big" -> (m.contextWindow ?: 0) >= 128_000
                 "free" -> !m.monthlyTokenBudget.isNullOrBlank()
                 else -> true
@@ -181,6 +188,9 @@ fun ModelsScreen(
                                 if (m.supportsVision == true) Tag("V", MaterialTheme.colorScheme.secondary)
                                 if (m.supportsTools == true) Tag("T", MaterialTheme.colorScheme.tertiary)
                                 if (m.kind == "audio") Tag("аудио", MaterialTheme.colorScheme.tertiary)
+                                if (m.kind == "image") Tag("изобр", MaterialTheme.colorScheme.tertiary)
+                                if (m.kind == "video") Tag("видео", MaterialTheme.colorScheme.tertiary)
+                                if (m.kind == "embedding") Tag("эмбед", MaterialTheme.colorScheme.secondary)
                             }
                         }
                     }

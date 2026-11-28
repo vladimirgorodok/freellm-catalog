@@ -43,20 +43,34 @@ sealed interface UpdateState {
     data class Failed(val message: String) : UpdateState
 }
 
+sealed interface CatalogState {
+    data object Idle : CatalogState
+    data object Refreshing : CatalogState
+    data object UpToDate : CatalogState
+    data class Updated(val providers: Int, val models: Int, val version: Int) : CatalogState
+    data class Failed(val message: String) : CatalogState
+}
+
 class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val catalog = CatalogRepository(app)
     private val store = LocalStore(app, catalog.json)
     private val updater = UpdateChecker(BuildConfig.UPDATE_REPO)
 
-    val models: List<ModelInfo> = catalog.models
-    val announcements: List<Announcement> = catalog.announcements
+    private val _catalogProviders = MutableStateFlow(catalog.loadProviders())
+    private val _models = MutableStateFlow(catalog.loadModels())
+    val models: StateFlow<List<ModelInfo>> = _models.asStateFlow()
+    private val _announcements = MutableStateFlow(catalog.loadAnnouncements())
+    val announcements: StateFlow<List<Announcement>> = _announcements.asStateFlow()
 
     private val _customProviders = MutableStateFlow(store.loadCustomProviders())
     val customProviders: StateFlow<List<Provider>> = _customProviders.asStateFlow()
 
-    private val _providers = MutableStateFlow(catalog.providers)
+    private val _providers = MutableStateFlow(emptyList<Provider>())
     val providers: StateFlow<List<Provider>> = _providers.asStateFlow()
+
+    private val _catalogState = MutableStateFlow<CatalogState>(CatalogState.Idle)
+    val catalogState: StateFlow<CatalogState> = _catalogState.asStateFlow()
 
     private val _keys = MutableStateFlow(store.loadKeys())
     val keys: StateFlow<List<SavedKey>> = _keys.asStateFlow()
@@ -101,14 +115,55 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun refreshProviders() {
-        _providers.value = (catalog.providers + _customProviders.value)
+        _providers.value = (_catalogProviders.value + _customProviders.value)
             .distinctBy { it.id }
             .sortedBy { it.name.lowercase() }
     }
 
     fun providerById(id: String): Provider? = _providers.value.firstOrNull { it.id == id }
-    fun modelsFor(providerId: String): List<ModelInfo> = models.filter { it.platform == providerId }
+    fun modelsFor(providerId: String): List<ModelInfo> = _models.value.filter { it.platform == providerId }
     fun keyFor(providerId: String): SavedKey? = _keys.value.firstOrNull { it.providerId == providerId }
+
+    val catalogSource: String get() = if (catalog.usingCache()) "загружен из сети" else "встроенный в приложение"
+
+    fun maybeAutoRefreshCatalog() {
+        val now = System.currentTimeMillis()
+        if (now - store.lastCatalogCheck > 24 * 60 * 60 * 1000L) {
+            refreshCatalog(manual = false)
+        }
+    }
+
+    fun refreshCatalog(manual: Boolean) {
+        if (_catalogState.value is CatalogState.Refreshing) return
+        _catalogState.value = CatalogState.Refreshing
+        viewModelScope.launch {
+            val current = store.catalogVersion
+            val result = runCatching { catalog.remote.refresh(current) }
+            store.lastCatalogCheck = System.currentTimeMillis()
+            result.onSuccess { version ->
+                if (version > current) {
+                    _catalogProviders.value = catalog.loadProviders()
+                    _models.value = catalog.loadModels()
+                    _announcements.value = catalog.loadAnnouncements()
+                    store.catalogVersion = version
+                    refreshProviders()
+                    _catalogState.value = CatalogState.Updated(
+                        providers = _catalogProviders.value.size,
+                        models = _models.value.size,
+                        version = version,
+                    )
+                } else {
+                    _catalogState.value = if (manual) CatalogState.UpToDate else CatalogState.Idle
+                }
+            }.onFailure {
+                _catalogState.value = if (manual) CatalogState.Failed("Не удалось обновить каталог") else CatalogState.Idle
+            }
+        }
+    }
+
+    fun resetCatalogState() {
+        _catalogState.value = CatalogState.Idle
+    }
 
     fun emit(msg: String) {
         viewModelScope.launch { _messages.emit(msg) }

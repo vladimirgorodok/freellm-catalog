@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,10 +41,11 @@ import co.freellm.freeaikeys.ui.Tag
 fun LimitsScreen(vm: AppViewModel, onBack: () -> Unit) {
     var query by remember { mutableStateOf("") }
     var onlyWarnings by remember { mutableStateOf(false) }
+    val announcements by vm.announcements.collectAsState()
 
-    val filtered = remember(query, onlyWarnings) {
+    val filtered = remember(query, onlyWarnings, announcements) {
         val q = query.trim().lowercase()
-        vm.announcements.filter { a ->
+        announcements.filter { a ->
             val mq = q.isEmpty() || a.title.lowercase().contains(q) || a.body.lowercase().contains(q)
             val mw = !onlyWarnings || a.severity == "warning"
             mq && mw
