@@ -39,9 +39,7 @@ jobs:
           EOF
 
       - name: Build release APK
-        run: |
-          chmod +x gradlew || true
-          gradle assembleRelease --no-daemon
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Rename APK
         run: |
