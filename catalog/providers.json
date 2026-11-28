@@ -62,7 +62,7 @@
  {
   "id": "radeon",
   "name": "AMD Radeon Cloud",
-  "description": "Free shared models; daily account allowance",
+  "description": "$0.10/день общих медиа-кредитов; изображения, TTS, видео",
   "baseUrl": "https://developer.amd.com.cn/radeon/api/v1",
   "keyUrl": "https://developer.amd.com.cn/radeon/tokenfactory",
   "placeholder": "",
@@ -74,7 +74,7 @@
  {
   "id": "anyapi",
   "name": "AnyAPI",
-  "description": "100K tokens/day on free & basic models",
+  "description": "$5 месячного кредита; нужен привязанный платёжный метод",
   "baseUrl": "https://api.anyapi.ai/v1",
   "keyUrl": "https://anyapi.ai",
   "placeholder": "",
@@ -110,7 +110,7 @@
  {
   "id": "bai",
   "name": "B.AI",
-  "description": "Limited-time promo model at $0",
+  "description": "10 000 бесплатных Neurons/день",
   "baseUrl": "https://api.b.ai/v1",
   "keyUrl": "https://b.ai",
   "placeholder": "",
@@ -122,7 +122,7 @@
  {
   "id": "qianfan",
   "name": "Baidu Qianfan",
-  "description": "ERNIE Speed/Lite/Tiny free; cn real-name required",
+  "description": "100K токенов/день на бесплатных и базовых моделях",
   "baseUrl": "https://qianfan.baidubce.com/v2",
   "keyUrl": "https://console.bce.baidu.com/qianfan/overview",
   "placeholder": "bce-v3/ALTAK-…",
@@ -182,7 +182,7 @@
  {
   "id": "cerebras",
   "name": "Cerebras",
-  "description": "~1M free tokens/day",
+  "description": "2000 запросов/день; нужна привязка Alibaba Cloud cn",
   "baseUrl": "https://api.cerebras.ai/v1",
   "keyUrl": "https://cloud.cerebras.ai",
   "placeholder": "csk-…",
@@ -194,7 +194,7 @@
  {
   "id": "cloudflare",
   "name": "Cloudflare Workers AI",
-  "description": "10,000 free Neurons/day",
+  "description": "500 бесплатных кредитов/мес (~$5); верификация картой $1",
   "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
   "keyUrl": "https://dash.cloudflare.com/profile/api-tokens",
   "placeholder": "account_id:api_token",
@@ -218,7 +218,7 @@
  {
   "id": "cohere",
   "name": "Cohere",
-  "description": "Command A/R trial key",
+  "description": "500K бесплатных символов TTS/мес; голоса Simba",
   "baseUrl": "https://api.cohere.ai/compatibility/v1",
   "keyUrl": "https://dashboard.cohere.com/api-keys",
   "placeholder": "",
@@ -278,7 +278,7 @@
  {
   "id": "experiential",
   "name": "Experiential Labs",
-  "description": "500 free credits/month (~$5); $1 card verify",
+  "description": "5M бесплатных токенов/день; Mistral, MiniMax, DeepSeek",
   "baseUrl": "",
   "keyUrl": "",
   "placeholder": "",
@@ -338,7 +338,7 @@
  {
   "id": "freetts",
   "name": "FreeTTS",
-  "description": "Personal BYOK TTS; monthly allowance, watermark",
+  "description": "пул моделей :free, 50 запросов/день",
   "baseUrl": "",
   "keyUrl": "https://freetts.org/developers",
   "placeholder": "",
@@ -350,7 +350,7 @@
  {
   "id": "github",
   "name": "GitHub Models",
-  "description": "Frontier models with a GitHub PAT",
+  "description": "модели :free, 1 запрос/мин каждая",
   "baseUrl": "https://models.github.ai/inference",
   "keyUrl": "https://github.com/settings/tokens",
   "placeholder": "github_pat_…",
@@ -374,7 +374,7 @@
  {
   "id": "google",
   "name": "Google AI Studio",
-  "description": "Gemini + Gemma, permanent free tier",
+  "description": "AI Singapore, 10 rpm бесплатно",
   "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
   "keyUrl": "https://aistudio.google.com/apikey",
   "placeholder": "AIza…",
@@ -386,7 +386,7 @@
  {
   "id": "groq",
   "name": "Groq",
-  "description": "Fastest inference; GPT-OSS, Llama, Qwen",
+  "description": "пробный ключ Command A/R",
   "baseUrl": "https://api.groq.com/openai/v1",
   "keyUrl": "https://console.groq.com/keys",
   "placeholder": "gsk_…",
@@ -398,7 +398,7 @@
  {
   "id": "huggingface",
   "name": "HuggingFace",
-  "description": "Router credit, many open models",
+  "description": "DeepSeek, Llama, Nemotron на 40 rpm",
   "baseUrl": "https://router.huggingface.co/v1",
   "keyUrl": "https://huggingface.co/settings/tokens",
   "placeholder": "hf_…",
@@ -410,7 +410,7 @@
  {
   "id": "xfyun",
   "name": "iFlytek Spark",
-  "description": "Spark Lite free; cn real-name required",
+  "description": "Doubao, 2M токенов/день/модель; требуется китайская верификация по реальному имени",
   "baseUrl": "https://spark-api-open.xf-yun.com/v1",
   "keyUrl": "https://console.xfyun.cn",
   "placeholder": "",
@@ -554,7 +554,7 @@
  {
   "id": "longcat",
   "name": "LongCat",
-  "description": "Meituan; daily free quota, email signup works abroad",
+  "description": "ERNIE Speed/Lite/Tiny бесплатно; требуется китайская верификация по реальному имени",
   "baseUrl": "https://api.longcat.chat/openai/v1",
   "keyUrl": "https://longcat.chat/platform",
   "placeholder": "",
@@ -578,7 +578,7 @@
  {
   "id": "mistral",
   "name": "Mistral",
-  "description": "Free mode monthly API credits; Codestral, Ministral",
+  "description": "Самая быстрая генерация; GPT-OSS, Llama, Qwen",
   "baseUrl": "https://api.mistral.ai/v1",
   "keyUrl": "https://console.mistral.ai/api-keys",
   "placeholder": "",
@@ -590,7 +590,7 @@
  {
   "id": "modelscope",
   "name": "ModelScope",
-  "description": "2000 req/day; needs Alibaba Cloud cn binding",
+  "description": "Бесплатные эмбеддинги; 5M токенов/мес на модель",
   "baseUrl": "https://api-inference.modelscope.cn/v1",
   "keyUrl": "https://modelscope.cn/my/myaccesstoken",
   "placeholder": "ms-…",
@@ -662,7 +662,7 @@
  {
   "id": "nvidia",
   "name": "NVIDIA NIM",
-  "description": "DeepSeek, Llama, Nemotron at 40 rpm",
+  "description": "Месячные API-кредиты бесплатного режима; Codestral, Ministral",
   "baseUrl": "https://integrate.api.nvidia.com/v1",
   "keyUrl": "https://build.nvidia.com",
   "placeholder": "nvapi-…",
@@ -674,7 +674,7 @@
  {
   "id": "ollama",
   "name": "Ollama Cloud",
-  "description": "Qwen, DeepSeek, Kimi in the cloud",
+  "description": "Бесплатные общие модели; дневное allowance аккаунта",
   "baseUrl": "https://ollama.com/v1",
   "keyUrl": "https://ollama.com/settings/keys",
   "placeholder": "",
@@ -698,7 +698,7 @@
  {
   "id": "openrouter",
   "name": "OpenRouter",
-  "description": ":free model pool, 50 req/day",
+  "description": "Фронтир-модели с GitHub PAT",
   "baseUrl": "https://openrouter.ai/api/v1",
   "keyUrl": "https://openrouter.ai/settings/keys",
   "placeholder": "sk-or-…",
@@ -710,7 +710,7 @@
  {
   "id": "orcarouter",
   "name": "OrcaRouter",
-  "description": "Rate-limited *-free aliases, never bills",
+  "description": "Модели GLM Flash, международный эндпоинт",
   "baseUrl": "https://api.orcarouter.ai/v1",
   "keyUrl": "https://www.orcarouter.ai",
   "placeholder": "sk-orca-…",
@@ -746,7 +746,7 @@
  {
   "id": "parallel",
   "name": "Parallel Search",
-  "description": "Web search for chat, works without a key",
+  "description": "Gemini + Gemma, постоянный бесплатный тариф",
   "baseUrl": "https://api.parallel.ai/v1",
   "keyUrl": "https://platform.parallel.ai",
   "placeholder": "",
@@ -758,7 +758,7 @@
  {
   "id": "pinecone",
   "name": "Pinecone",
-  "description": "Free embeddings; 5M tokens/mo per model",
+  "description": "Промо-модель ограниченного времени за $0",
   "baseUrl": "https://api.pinecone.io",
   "keyUrl": "https://app.pinecone.io",
   "placeholder": "",
@@ -806,7 +806,7 @@
  {
   "id": "reka",
   "name": "Reka",
-  "description": "Recurring $10/month credit",
+  "description": "Meituan; дневная бесплатная квота, регистрация по email работает за рубежом",
   "baseUrl": "https://api.reka.ai/v1",
   "keyUrl": "https://platform.reka.ai",
   "placeholder": "",
@@ -866,7 +866,7 @@
  {
   "id": "sail",
   "name": "Sail Research",
-  "description": "$5 monthly credit; needs a payment method on file",
+  "description": "Личный BYOK TTS; месячное allowance, водяной знак",
   "baseUrl": "https://api.sailresearch.com/v1",
   "keyUrl": "https://app.sailresearch.com",
   "placeholder": "",
@@ -878,7 +878,7 @@
  {
   "id": "sealion",
   "name": "SEA-LION",
-  "description": "AI Singapore, 10 rpm free",
+  "description": "Qwen, DeepSeek, Kimi в облаке",
   "baseUrl": "https://api.sea-lion.ai/v1",
   "keyUrl": "https://sea-lion.ai",
   "placeholder": "",
@@ -938,7 +938,7 @@
  {
   "id": "speechify",
   "name": "Speechify",
-  "description": "500K free TTS characters/month; Simba voices",
+  "description": "Псевдонимы *-free с ограничением скорости, никогда не тарифицируются",
   "baseUrl": "",
   "keyUrl": "https://speechify.ai/pricing",
   "placeholder": "",
@@ -986,7 +986,7 @@
  {
   "id": "unorouter",
   "name": "UnoRouter",
-  "description": ":free models, 1 request/min each",
+  "description": "Повторяющийся кредит $10/мес",
   "baseUrl": "https://api.unorouter.com/v1",
   "keyUrl": "https://unorouter.com",
   "placeholder": "",
@@ -998,7 +998,7 @@
  {
   "id": "varosity",
   "name": "Varosity",
-  "description": "$0.10/day shared media credits; image, TTS, video",
+  "description": "Кредит роутера, много открытых моделей",
   "baseUrl": "",
   "keyUrl": "https://varosity.ai/pricing",
   "placeholder": "",
@@ -1010,7 +1010,7 @@
  {
   "id": "volcengine",
   "name": "Volcengine Ark",
-  "description": "Doubao, 2M tokens/day/model; cn real-name required",
+  "description": "Spark Lite бесплатно; требуется китайская верификация по реальному имени",
   "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
   "keyUrl": "https://console.volcengine.com/ark",
   "placeholder": "",
@@ -1034,7 +1034,7 @@
  {
   "id": "xkiro",
   "name": "xKiro",
-  "description": "5M free tokens/day; Mistral, MiniMax, DeepSeek",
+  "description": "Веб-поиск для чата, работает без ключа",
   "baseUrl": "https://api.xkiro.com/v1",
   "keyUrl": "https://xkiro.com",
   "placeholder": "",
@@ -1046,7 +1046,7 @@
  {
   "id": "zhipu",
   "name": "Z.ai (GLM)",
-  "description": "GLM Flash models, international endpoint",
+  "description": "~1M бесплатных токенов/день",
   "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
   "keyUrl": "https://z.ai",
   "placeholder": "",

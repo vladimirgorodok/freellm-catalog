@@ -39,8 +39,8 @@ import co.freellm.freeaikeys.ui.Tag
 
 @Composable
 fun LimitsScreen(vm: AppViewModel, onBack: () -> Unit) {
-    var query by remember { mutableStateOf("") }
-    var onlyWarnings by remember { mutableStateOf(false) }
+    val query by vm.limitsQuery.collectAsState()
+    val onlyWarnings by vm.limitsOnlyWarnings.collectAsState()
     val announcements by vm.announcements.collectAsState()
 
     val filtered = remember(query, onlyWarnings, announcements) {
@@ -60,19 +60,19 @@ fun LimitsScreen(vm: AppViewModel, onBack: () -> Unit) {
         ) {
             OutlinedTextField(
                 value = query,
-                onValueChange = { query = it },
+                onValueChange = vm::setLimitsQuery,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 placeholder = { Text("Поиск по лимитам, провайдерам, срокам…") },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = {
-                    if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Clear, null) }
+                    if (query.isNotEmpty()) IconButton(onClick = { vm.setLimitsQuery("") }) { Icon(Icons.Rounded.Clear, null) }
                 },
                 singleLine = true,
             )
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = onlyWarnings, onClick = { onlyWarnings = !onlyWarnings }, label = { Text("Только важное") })
+                FilterChip(selected = onlyWarnings, onClick = { vm.setLimitsOnlyWarnings(!onlyWarnings) }, label = { Text("Только важное") })
             }
             Text(
                 "${filtered.size} записей",

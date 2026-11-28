@@ -84,22 +84,16 @@ private fun ExportTab(vm: AppViewModel) {
     val providerMap = remember(providers) { providers.associateBy { it.id } }
     var selected by remember { mutableStateOf<Set<String>>(emptySet()) }
     var includeProviders by remember { mutableStateOf(false) }
+    var includeKeyless by remember { mutableStateOf(false) }
+    val keylessCount = providers.count { it.keyless }
 
     LaunchedEffect(keys) {
         selected = selected.intersect(keys.map { it.id }.toSet()).ifEmpty { keys.map { it.id }.toSet() }
     }
 
-    if (keys.isEmpty()) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(
-                "Нет ключей для экспорта.\nСначала добавьте ключи на вкладке «Ключи».",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        return
+    val json = remember(selected, includeProviders, includeKeyless, keys) {
+        vm.buildExport(selected, includeProviders, includeKeyless)
     }
-
-    val json = remember(selected, includeProviders, keys) { vm.buildExport(selected, includeProviders) }
 
     Column(Modifier.fillMaxSize()) {
         Row(
@@ -124,6 +118,23 @@ private fun ExportTab(vm: AppViewModel) {
         ) {
             Text("Включить пользовательских провайдеров", modifier = Modifier.weight(1f))
             Switch(checked = includeProviders, onCheckedChange = { includeProviders = it })
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Включить провайдеров без ключа ($keylessCount)", modifier = Modifier.weight(1f))
+            Switch(checked = includeKeyless, onCheckedChange = { includeKeyless = it })
+        }
+        if (keys.isEmpty()) {
+            Text(
+                "Ключей пока нет — можно экспортировать провайдеров без ключа.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            )
         }
         LazyColumn(
             Modifier
@@ -180,7 +191,7 @@ private fun ExportTab(vm: AppViewModel) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = {
-                        Util.copyToClipboard(context, "backup", json)
+                        Util.copyToClipboard(context, "резервная копия", json)
                         vm.emit("JSON скопирован в буфер")
                     },
                     modifier = Modifier.weight(1f),

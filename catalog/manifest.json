@@ -1,5 +1,9 @@
 {
- "version": 2,
+ "version": 3,
  "updatedAt": "2026-11-28",
- "files": ["providers.json", "models.json", "announcements.json"]
+ "files": [
+  "providers.json",
+  "models.json",
+  "announcements.json"
+ ]
 }

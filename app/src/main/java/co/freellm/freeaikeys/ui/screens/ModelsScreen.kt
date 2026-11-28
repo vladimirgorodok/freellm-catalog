@@ -44,8 +44,8 @@ import co.freellm.freeaikeys.ui.Util
 
 private val modelFilters = listOf(
     "all" to "Все",
-    "vision" to "Vision",
-    "tools" to "Tools",
+    "vision" to "Зрение",
+    "tools" to "Инструменты",
     "audio" to "Аудио",
     "image" to "Изображения",
     "video" to "Видео",
@@ -70,10 +70,9 @@ fun ModelsScreen(
     val providers by vm.providers.collectAsState()
     val models by vm.models.collectAsState()
     val providerMap = remember(providers) { providers.associateBy { it.id } }
-    var query by remember { mutableStateOf("") }
-    var filter by remember { mutableStateOf("all") }
-    var sort by remember { mutableStateOf("rank") }
-
+    val query by vm.modelsQuery.collectAsState()
+    val filter by vm.modelsFilter.collectAsState()
+    val sort by vm.modelsSort.collectAsState()
     val filtered = remember(query, filter, sort, providers, models) {
         val q = query.trim().lowercase()
         models.asSequence().filter { m ->
@@ -105,14 +104,14 @@ fun ModelsScreen(
     Column(Modifier.fillMaxSize()) {
         OutlinedTextField(
             value = query,
-            onValueChange = { query = it },
+            onValueChange = vm::setModelsQuery,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             placeholder = { Text("Поиск модели или провайдера…") },
             leadingIcon = { Icon(Icons.Rounded.Search, null) },
             trailingIcon = {
-                if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Clear, null) }
+                if (query.isNotEmpty()) IconButton(onClick = { vm.setModelsQuery("") }) { Icon(Icons.Rounded.Clear, null) }
             },
             singleLine = true,
         )
@@ -124,7 +123,7 @@ fun ModelsScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             modelFilters.forEach { (id, label) ->
-                FilterChip(selected = filter == id, onClick = { filter = id }, label = { Text(label) })
+                FilterChip(selected = filter == id, onClick = { vm.setModelsFilter(id) }, label = { Text(label) })
             }
         }
         Spacer(Modifier.height(6.dp))
@@ -136,7 +135,7 @@ fun ModelsScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             sorts.forEach { (id, label) ->
-                FilterChip(selected = sort == id, onClick = { sort = id }, label = { Text(label) })
+                FilterChip(selected = sort == id, onClick = { vm.setModelsSort(id) }, label = { Text(label) })
             }
         }
         Text(
@@ -184,9 +183,9 @@ fun ModelsScreen(
                             )
                             Spacer(Modifier.height(6.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Tag("ctx ${Util.formatContext(m.contextWindow)}", MaterialTheme.colorScheme.onSurfaceVariant)
-                                if (m.supportsVision == true) Tag("V", MaterialTheme.colorScheme.secondary)
-                                if (m.supportsTools == true) Tag("T", MaterialTheme.colorScheme.tertiary)
+                                Tag("контекст ${Util.formatContext(m.contextWindow)}", MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (m.supportsVision == true) Tag("зрение", MaterialTheme.colorScheme.secondary)
+                                if (m.supportsTools == true) Tag("инструм", MaterialTheme.colorScheme.tertiary)
                                 if (m.kind == "audio") Tag("аудио", MaterialTheme.colorScheme.tertiary)
                                 if (m.kind == "image") Tag("изобр", MaterialTheme.colorScheme.tertiary)
                                 if (m.kind == "video") Tag("видео", MaterialTheme.colorScheme.tertiary)

@@ -161,7 +161,7 @@ fun ProviderDetailScreen(
                             value = savedKey?.value ?: (if (provider.keyless) "(не требуется)" else "(добавьте ключ ниже)"),
                             onCopy = {
                                 savedKey?.let {
-                                    Util.copyToClipboard(context, "API key", it.value)
+                                    Util.copyToClipboard(context, "API-ключ", it.value)
                                     vm.emit("Ключ скопирован")
                                 }
                             },
@@ -172,7 +172,7 @@ fun ProviderDetailScreen(
                                 label = "Модель (пример)",
                                 value = models.first().modelId,
                                 onCopy = {
-                                    Util.copyToClipboard(context, "Model", models.first().modelId)
+                                    Util.copyToClipboard(context, "ID модели", models.first().modelId)
                                     vm.emit("ID модели скопирован")
                                 },
                                 copied = false,
@@ -192,7 +192,7 @@ fun ProviderDetailScreen(
                             }
                             FilledTonalButton(
                                 onClick = {
-                                    Util.copyToClipboard(context, "config", buildConfigSnippet(provider, savedKey?.value, models.firstOrNull()?.modelId))
+                                    Util.copyToClipboard(context, "конфигурация", buildConfigSnippet(provider, savedKey?.value, models.firstOrNull()?.modelId))
                                     vm.emit("Конфиг скопирован")
                                 },
                                 modifier = Modifier.weight(1f),
@@ -229,7 +229,7 @@ fun ProviderDetailScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "Скрыть" else "Показать") }
                                 TextButton(onClick = {
-                                    Util.copyToClipboard(context, "API key", savedKey.value)
+                                    Util.copyToClipboard(context, "API-ключ", savedKey.value)
                                     vm.emit("Ключ скопирован")
                                 }) { Text("Копировать") }
                                 TextButton(onClick = { showKeyDialog = true }) {
@@ -299,9 +299,9 @@ fun ProviderDetailScreen(
                                     )
                                 }
                             }
-                            if (m.supportsVision == true) Tag("V", MaterialTheme.colorScheme.secondary)
+                            if (m.supportsVision == true) Tag("зрение", MaterialTheme.colorScheme.secondary)
                             Spacer(Modifier.width(4.dp))
-                            if (m.supportsTools == true) Tag("T", MaterialTheme.colorScheme.tertiary)
+                            if (m.supportsTools == true) Tag("инструм", MaterialTheme.colorScheme.tertiary)
                         }
                     }
                 }

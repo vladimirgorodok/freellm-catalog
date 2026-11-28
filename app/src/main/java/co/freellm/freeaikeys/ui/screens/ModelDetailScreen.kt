@@ -100,9 +100,9 @@ fun ModelDetailScreen(
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             model.sizeLabel?.let { if (it.isNotBlank()) Tag(it) }
-                            Tag("ctx ${Util.formatContext(model.contextWindow)}", MaterialTheme.colorScheme.onSurfaceVariant)
-                            if (model.supportsVision == true) Tag("Vision", MaterialTheme.colorScheme.secondary)
-                            if (model.supportsTools == true) Tag("Tools", MaterialTheme.colorScheme.tertiary)
+                            Tag("контекст ${Util.formatContext(model.contextWindow)}", MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (model.supportsVision == true) Tag("Зрение", MaterialTheme.colorScheme.secondary)
+                            if (model.supportsTools == true) Tag("Инструменты", MaterialTheme.colorScheme.tertiary)
                             when (model.kind) {
                                 "audio" -> Tag("Аудио", MaterialTheme.colorScheme.tertiary)
                                 "image" -> Tag("Изображение", MaterialTheme.colorScheme.tertiary)
@@ -157,7 +157,7 @@ fun ModelDetailScreen(
                             value = savedKey?.value ?: "(добавьте ключ у провайдера)",
                             onCopy = {
                                 savedKey?.let {
-                                    Util.copyToClipboard(context, "API key", it.value)
+                                    Util.copyToClipboard(context, "API-ключ", it.value)
                                     vm.emit("Ключ скопирован")
                                 }
                             },
@@ -167,7 +167,7 @@ fun ModelDetailScreen(
                             label = "ID модели",
                             value = model.modelId,
                             onCopy = {
-                                Util.copyToClipboard(context, "Model", model.modelId)
+                                Util.copyToClipboard(context, "ID модели", model.modelId)
                                 vm.emit("ID модели скопирован")
                             },
                             copied = false,
@@ -177,7 +177,7 @@ fun ModelDetailScreen(
                             FilledTonalButton(
                                 onClick = {
                                     Util.copyToClipboard(
-                                        context, "config",
+                                        context, "конфигурация",
                                         Util.buildOpenAiSnippet(provider?.name ?: platform, provider?.baseUrl ?: "", savedKey?.value, model.modelId),
                                     )
                                     vm.emit("Конфиг скопирован")

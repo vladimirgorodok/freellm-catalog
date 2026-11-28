@@ -60,8 +60,8 @@ private val filters = listOf(
 fun ProvidersScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
     val providers by vm.providers.collectAsState()
     val keys by vm.keys.collectAsState()
-    var query by remember { mutableStateOf("") }
-    var filter by remember { mutableStateOf("all") }
+    val query by vm.providersQuery.collectAsState()
+    val filter by vm.providersFilter.collectAsState()
 
     val keyProviderIds = keys.map { it.providerId }.toSet()
     val filtered = providers.filter { p ->
@@ -87,14 +87,14 @@ fun ProvidersScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
     Column(Modifier.fillMaxSize()) {
         OutlinedTextField(
             value = query,
-            onValueChange = { query = it },
+            onValueChange = vm::setProvidersQuery,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             placeholder = { Text("Поиск провайдера, URL, модели…") },
             leadingIcon = { Icon(Icons.Rounded.Search, null) },
             trailingIcon = {
-                if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Clear, null) }
+                if (query.isNotEmpty()) IconButton(onClick = { vm.setProvidersQuery("") }) { Icon(Icons.Rounded.Clear, null) }
             },
             singleLine = true,
         )
@@ -106,7 +106,7 @@ fun ProvidersScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             filters.forEach { (id, label) ->
-                FilterChip(selected = filter == id, onClick = { filter = id }, label = { Text(label) })
+                FilterChip(selected = filter == id, onClick = { vm.setProvidersFilter(id) }, label = { Text(label) })
             }
         }
         Text(

@@ -87,6 +87,31 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val _autoCheckUpdates = MutableStateFlow(store.autoCheckUpdates)
     val autoCheckUpdates: StateFlow<Boolean> = _autoCheckUpdates.asStateFlow()
 
+    // Persistent list filters. Held in the ViewModel so they survive opening a
+    // detail screen and coming back (previously they reset on navigation).
+    private val _providersQuery = MutableStateFlow("")
+    val providersQuery: StateFlow<String> = _providersQuery.asStateFlow()
+    private val _providersFilter = MutableStateFlow("all")
+    val providersFilter: StateFlow<String> = _providersFilter.asStateFlow()
+    private val _modelsQuery = MutableStateFlow("")
+    val modelsQuery: StateFlow<String> = _modelsQuery.asStateFlow()
+    private val _modelsFilter = MutableStateFlow("all")
+    val modelsFilter: StateFlow<String> = _modelsFilter.asStateFlow()
+    private val _modelsSort = MutableStateFlow("rank")
+    val modelsSort: StateFlow<String> = _modelsSort.asStateFlow()
+    private val _limitsQuery = MutableStateFlow("")
+    val limitsQuery: StateFlow<String> = _limitsQuery.asStateFlow()
+    private val _limitsOnlyWarnings = MutableStateFlow(false)
+    val limitsOnlyWarnings: StateFlow<Boolean> = _limitsOnlyWarnings.asStateFlow()
+
+    fun setProvidersQuery(v: String) { _providersQuery.value = v }
+    fun setProvidersFilter(v: String) { _providersFilter.value = v }
+    fun setModelsQuery(v: String) { _modelsQuery.value = v }
+    fun setModelsFilter(v: String) { _modelsFilter.value = v }
+    fun setModelsSort(v: String) { _modelsSort.value = v }
+    fun setLimitsQuery(v: String) { _limitsQuery.value = v }
+    fun setLimitsOnlyWarnings(v: Boolean) { _limitsOnlyWarnings.value = v }
+
     fun setThemeMode(mode: String) {
         _themeMode.value = mode
         store.themeMode = mode
@@ -219,12 +244,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------- import / export ----------------
 
-    fun buildExport(selectedKeyIds: Set<String>, includeProviders: Boolean): String {
+    fun buildExport(
+        selectedKeyIds: Set<String>,
+        includeProviders: Boolean,
+        includeKeyless: Boolean = false,
+    ): String {
         val payload = BackupFile(
             exportedAt = System.currentTimeMillis(),
             appVersion = BuildConfig.VERSION_NAME,
             keys = _keys.value.filter { it.id in selectedKeyIds },
             customProviders = if (includeProviders) _customProviders.value else emptyList(),
+            keylessProviders = if (includeKeyless) _catalogProviders.value.filter { it.keyless } else emptyList(),
         )
         return catalog.json.encodeToString(BackupFile.serializer(), payload)
     }
@@ -234,7 +264,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val trimmed = text.trim()
         return runCatching {
             val obj = catalog.json.decodeFromString(BackupFile.serializer(), trimmed)
-            if (obj.app != "free-ai-keys" && obj.keys.isEmpty() && obj.customProviders.isEmpty()) null else obj
+            if (obj.app != "free-ai-keys" && obj.keys.isEmpty() && obj.customProviders.isEmpty() && obj.keylessProviders.isEmpty()) null else obj
         }.getOrNull()
     }
 

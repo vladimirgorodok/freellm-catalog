@@ -1,1122 +1,1122 @@
 [
  {
   "slug": "gemini-thinking-token-room",
-  "title": "Thinking tokens use output cap",
+  "title": "Скрытые токены тратят лимит вывода",
   "severity": "info",
-  "body": "Gemini Flash can spend hidden thinking tokens inside maxOutputTokens. Avoid tiny max_tokens values or set thinkingBudget to 0 when provider support is available.",
+  "body": "Gemini Flash может расходовать скрытые «размышляющие» токены внутри maxOutputTokens. Избегайте слишком маленьких значений max_tokens или задайте thinkingBudget = 0, если провайдер это поддерживает.",
   "targets": []
  },
  {
   "slug": "ovh-anon-trickle",
-  "title": "Anonymous tier is 2 req/min",
+  "title": "Анонимный тариф — 2 запроса/мин",
   "severity": "warning",
-  "body": "OVH AI Endpoints anonymous mode is documented at 2 req/min per IP per model (observed even stricter across models). The 400 req/min authenticated tier requires a Public Cloud project with a payment method, so the catalog ships the keyless path. Treat as a breadth/fallback tier, not a throughput tier.",
+  "body": "Анонимный режим OVH AI Endpoints документирован как 2 запроса/мин на IP на модель (на практике по всем моделям ещё строже). Аутентифицированный тариф 400 запросов/мин требует проекта Public Cloud с платёжным методом, поэтому в каталоге используется путь без ключа. Это тариф «для охвата/резерва», а не для высокой пропускной способности.",
   "targets": []
  },
  {
   "slug": "keyless-anonymous",
-  "title": "No API key required",
+  "title": "API-ключ не требуется",
   "severity": "info",
-  "body": "Routes anonymously — the catalog ships a keyless sentinel row and calls work with no account or key.",
+  "body": "Работает анонимно — в каталоге есть строка-маркер без ключа, и запросы идут без аккаунта и ключа.",
   "targets": []
  },
  {
   "slug": "cloudflare-key-format",
-  "title": "Key is account_id:token",
+  "title": "Ключ имеет вид account_id:token",
   "severity": "info",
-  "body": "Cloudflare Workers AI authenticates with a combined credential in the form \"account_id:token\", not a bare token.",
+  "body": "Cloudflare Workers AI аутентифицируется составным ключом вида «account_id:token», а не просто токеном.",
   "targets": []
  },
  {
   "slug": "reasoning-token-room",
-  "title": "Needs token room",
+  "title": "Нужен запас токенов",
   "severity": "info",
-  "body": "This route can spend hidden reasoning tokens before visible output. Avoid tiny max_tokens values or the request can finish by length with empty content.",
+  "body": "Этот маршрут может расходовать скрытые токены рассуждений до видимого вывода. Избегайте слишком маленьких max_tokens, иначе запрос может завершиться по длине с пустым ответом.",
   "targets": []
  },
  {
   "slug": "or-free-cap-account-wide",
-  "title": "Daily :free cap is account-wide",
+  "title": "Дневной лимит :free общий на аккаунт",
   "severity": "info",
-  "body": "OpenRouter’s :free daily cap (50/day, or 1000/day once you have ever bought $10 of credits) is shared across ALL :free models on the account, not per model. Per-row rpd values here are therefore optimistic; the router’s cooldown handling absorbs the shared 429s.",
+  "body": "Дневной лимит OpenRouter для :free (50/день или 1000/день, если вы когда-либо покупали кредиты на $10) общий для ВСЕХ моделей :free на аккаунте, а не на модель. Поэтому значения rpd в строках здесь оптимистичны; обработка cooldown в роутере поглощает общие 429.",
   "targets": []
  },
  {
   "slug": "cohere-reasoning-output",
-  "title": "May emit reasoning prose",
+  "title": "Может выдавать текст рассуждений",
   "severity": "warning",
-  "body": "Cohere Command A Reasoning can spend output budget explaining its thought process on terse prompts. Use a larger max_tokens cap or a stricter no-reasoning instruction when exact short answers are required.",
+  "body": "Cohere Command A Reasoning может тратить бюджет вывода на объяснение хода мыслей при коротких запросах. Используйте больший лимит max_tokens или строгую инструкцию без рассуждений, когда нужны точные короткие ответы.",
   "targets": []
  },
  {
   "slug": "nvidia-rate-limited",
-  "title": "Recurring free, 40 RPM, eval-only ToS",
+  "title": "Постоянный бесплатный доступ, 40 RPM, ToS только для оценки",
   "severity": "info",
-  "body": "NVIDIA NIM replaced its depleting trial credits with a recurring per-account rate limit (40 RPM default, varies by model), verified June 2026. The trial ToS still scopes usage to evaluation/prototyping, not production.",
+  "body": "NVIDIA NIM заменил исчерпываемые пробные кредиты на повторяющийся лимит скорости на аккаунт (по умолчанию 40 RPM, зависит от модели), проверено в июне 2026. Условия пробного доступа по-прежнему ограничивают использование оценкой/прототипированием, а не продакшеном.",
   "targets": []
  },
  {
   "slug": "zhipu-shared-key",
-  "title": "Works with existing Zhipu key",
+  "title": "Работает с существующим ключом Zhipu",
   "severity": "info",
-  "body": "glm-4.6v-flash is listed Free on Z.AI and answers 200 with the existing bigmodel.cn key; vision and structured tool calls both live-verified.",
+  "body": "glm-4.6v-flash указан как Free у Z.AI и отвечает 200 с существующим ключом bigmodel.cn; зрение и структурированные вызовы инструментов проверены вживую.",
   "targets": []
  },
  {
   "slug": "aihorde-anon-slow",
-  "title": "Free volunteer queue, slow",
+  "title": "Бесплатная очередь волонтёров, медленно",
   "severity": "warning",
-  "body": "AI Horde routes to volunteer-run workers through a priority queue, so latency is seconds to minutes, not the sub-second of hosted providers. The anonymous key 0000000000 runs at the lowest priority; register a free key at aihorde.net for higher priority. The provider uses a 120s timeout.",
+  "body": "AI Horde направляет запросы на воркеры волонтёров через очередь приоритета, поэтому задержка — от секунд до минут, а не доли секунды, как у хостинговых провайдеров. Анонимный ключ 0000000000 работает с самым низким приоритетом; зарегистрируйте бесплатный ключ на aihorde.net для более высокого приоритета. Провайдер использует таймаут 120 с.",
   "targets": []
  },
  {
   "slug": "aihorde-no-tools",
-  "title": "No tool calling",
+  "title": "Нет вызова инструментов",
   "severity": "info",
   "body": "",
   "targets": []
  },
  {
   "slug": "aihorde-usage-estimated",
-  "title": "Usage is kudos; tokens estimated",
+  "title": "Учёт в kudos; токены оцениваются",
   "severity": "info",
-  "body": "The proxy returns usage as {\"kudos\": N} with no token counts, and rejects max_tokens below 16 and a non-array stop. The AIHordeProvider normalizes the request (floors max_tokens, wraps stop) and synthesizes prompt/completion token estimates so analytics and savings math aren\\'t zero.",
+  "body": "Прокси возвращает usage в виде {\"kudos\": N} без счётчиков токенов и отклоняет max_tokens меньше 16 и stop не в виде массива. AIHordeProvider нормализует запрос (поднимает max_tokens, оборачивает stop) и синтезирует оценки токенов промпта/ответа, чтобы аналитика и подсчёт экономии не были нулевыми.",
   "targets": []
  },
  {
   "slug": "aihorde-roster-rotates",
-  "title": "Roster + context depend on online workers",
+  "title": "Состав и контекст зависят от онлайн-воркеров",
   "severity": "info",
   "body": "",
   "targets": []
  },
  {
   "slug": "aihorde-quality-uneven",
-  "title": "Uneven quality",
+  "title": "Неоднородное качество",
   "severity": "warning",
-  "body": "Output quality varies by worker and quantization, and some workers append template or instruction text after the answer. Best treated as free fallback capacity, not a primary model.",
+  "body": "Качество вывода зависит от воркера и квантования, некоторые воркеры дописывают шаблонный или инструкционный текст после ответа. Лучше рассматривать как бесплатный резерв, а не основную модель.",
   "targets": []
  },
  {
   "slug": "kilo-auto-token-room",
-  "title": "Auto route needs token room",
+  "title": "Автомаршруту нужен запас токенов",
   "severity": "info",
-  "body": "Kilo auto/free can route to reasoning models that spend 100+ internal reasoning tokens. Avoid tiny max_tokens or a request can finish by length with empty content.",
+  "body": "Kilo auto/free может направить на модели рассуждений, которые тратят 100+ внутренних токенов. Избегайте слишком маленьких max_tokens, иначе запрос может завершиться по длине с пустым ответом.",
   "targets": []
  },
  {
   "slug": "ovh-qwen-think-trace",
-  "title": "May emit thinking trace",
+  "title": "Может выдавать трассу размышлений",
   "severity": "warning",
-  "body": "OVH Qwen reasoning routes can include <think> blocks or reasoning prose. Strip or suppress the thinking trace when a plain answer is required.",
+  "body": "Маршруты рассуждений OVH Qwen могут включать блоки thinking или текст рассуждений. Убирайте или подавляйте трассу размышлений, когда нужен простой ответ.",
   "targets": []
  },
  {
   "slug": "safety-classifier-output",
-  "title": "Safety classifier output",
+  "title": "Вывод классификатора безопасности",
   "severity": "info",
-  "body": "This route returns moderation/safety labels rather than normal assistant prose. Use it as a guardrail model, not a primary chat model.",
+  "body": "Этот маршрут возвращает метки модерации/безопасности, а не обычный текст ассистента. Используйте его как модель-ограничитель, а не как основную чат-модель.",
   "targets": []
  },
  {
   "slug": "requesty-non-greedy-sampling",
-  "title": "Requires non-greedy sampling",
+  "title": "Требует не-жадной выборки",
   "severity": "info",
-  "body": "Requesty rejected this route when temperature was 0 with greedy sampling. Use a nonzero temperature or provider-compatible sampling parameters.",
+  "body": "Requesty отклонил этот маршрут при temperature = 0 с жадной выборкой. Используйте ненулевую temperature или совместимые с провайдером параметры выборки.",
   "targets": []
  },
  {
   "slug": "nara-free-plan",
-  "title": "Daily free quota",
+  "title": "Дневная бесплатная квота",
   "severity": "info",
-  "body": "NaraRouter free access requires a no-card account key plus Telegram channel/link verification. The free plan is documented at 7M tokens/day and 10 req/min, with daily reset.",
+  "body": "Бесплатный доступ NaraRouter требует ключ аккаунта без карты и подтверждения канала/ссылки в Telegram. Бесплатный план документирован как 7 млн токенов/день и 10 запросов/мин с ежедневным сбросом.",
   "targets": []
  },
  {
   "slug": "radeon-shared-free-rotating",
-  "title": "Free shared roster rotates",
+  "title": "Бесплатный общий состав ротируется",
   "severity": "info",
   "body": "",
   "targets": []
  },
  {
   "slug": "radeon-qwen-request-shape",
-  "title": "Strict Qwen request shape",
+  "title": "Строгая форма запроса Qwen",
   "severity": "info",
-  "body": "Qwen3.8 Flash Next accepts at most one leading system message, low or medium reasoning effort, single tool calls, and JSON-object output. The adapter coalesces system instructions, disables parallel tool calls, and downgrades JSON Schema requests to JSON-object mode.",
+  "body": "Qwen3.8 Flash Next принимает не более одного ведущего системного сообщения, низкие или средние усилия рассуждений, одиночные вызовы инструментов и вывод в виде JSON-объекта. Адаптер объединяет системные инструкции, отключает параллельные вызовы инструментов и понижает запросы JSON Schema до режима JSON-объекта.",
   "targets": []
  },
  {
   "slug": "electronhub-shared-weekly-credit",
-  "title": "Shared weekly free credits",
+  "title": "Общие недельные бесплатные кредиты",
   "severity": "info",
-  "body": "ElectronHub Free renews $0.25 each week (Sunday 21:00 UTC), shared across eligible non-premium models; unused weekly credit does not roll over. These are credit-backed routes, not the separate daily :free aliases. Paid top-ups are optional and not included in this allowance. Text inference was tested; other capability flags come from the provider roster.",
+  "body": "ElectronHub Free обновляет $0.25 каждую неделю (воскресенье, 21:00 UTC), общие для подходящих non-premium моделей; неиспользованный недельный кредит не переносится. Это маршруты на кредитах, а не отдельные дневные псевдонимы :free. Платные пополнения необязательны и в это allowance не входят. Текстовая генерация протестирована; остальные флаги возможностей взяты из состава провайдера.",
   "targets": []
  },
  {
   "slug": "electronhub-free-suffix-needs-phone",
-  "title": "The :free aliases need phone verification",
+  "title": "Псевдонимам :free нужна верификация телефона",
   "severity": "info",
-  "body": "ElectronHub\\'s zero-credit \":free\" aliases answered 403 \"To prevent abuse and high traffic on free models, phone verification is required\" on September 18, 2026. The ordinary ids this catalog carries are NOT affected and were re-tested working the same day, so the :free aliases are simply not worth adding. ElectronHub\\'s recurring grant is $0.25 credited every Sunday at 21:00 UTC plus a separate daily Neutrino allowance.",
+  "body": "Псевдонимы «:free» ElectronHub с нулевым кредитом отвечали 403 «To prevent abuse and high traffic on free models, phone verification is required» 18 сентября 2026. Обычные id, которые несёт этот каталог, НЕ затронуты и были повторно проверены в тот же день, поэтому псевдонимы :free просто не стоят добавления. Повторяющийся грант ElectronHub — $0.25 каждое воскресенье в 21:00 UTC плюс отдельное дневное allowance Neutrino.",
   "targets": []
  },
  {
   "slug": "septor-shared-daily-free",
-  "title": "Shared daily free-model allowance",
+  "title": "Общее дневное allowance бесплатных моделей",
   "severity": "info",
-  "body": "Septor zero-price routes share 50 requests and 500K tokens per day. This resets daily, not monthly. Its separate $1 signup grant expires after 90 days and is not recurring. These four routes returned matching model IDs in text and streaming tests with usage.cost=0; model-ID matching is not independent verification of weights. Other aliases that silently substituted MiniMax M2.5 are excluded. Tool capability flags are provider-advertised, not live-tested.",
+  "body": "Маршруты Septor с нулевой ценой делят 50 запросов и 500K токенов в день. Сброс ежедневный, а не ежемесячный. Отдельный грант $1 за регистрацию истекает через 90 дней и не повторяется. Эти четыре маршрута вернули совпадающие id моделей в текстовых и потоковых тестах с usage.cost=0; совпадение id модели не является независимой проверкой весов. Другие псевдонимы, незаметно подменяющие MiniMax M2.5, исключены. Флаги возможностей инструментов заявлены провайдером и не тестировались вживую.",
   "targets": []
  },
  {
   "slug": "septor-free-aliases-substitute",
-  "title": "Most -free aliases serve MiniMax M2.5",
+  "title": "Большинство псевдонимов -free отдают MiniMax M2.5",
   "severity": "warning",
-  "body": "On September 18, 2026 eleven candidate Septor -free ids (glm-4.5-air, ling-2.6-flash, llama-3.1-8b, llama-3.2-1b and -3b, llama-3.3-70b, minimax-m2, nemotron-3-nano-30b-a3b, mistral-nemo, step-3.5-flash, dolphin-mistral-24b) all answered with response model minimax-m2.5-free. Only the ids already in this catalog were re-verified as serving their own weights. Never add a Septor alias without comparing the responding model id.",
+  "body": "18 сентября 2026 одиннадцать кандидатных id Septor -free (glm-4.5-air, ling-2.6-flash, llama-3.1-8b, llama-3.2-1b и -3b, llama-3.3-70b, minimax-m2, nemotron-3-nano-30b-a3b, mistral-nemo, step-3.5-flash, dolphin-mistral-24b) все ответили с моделью minimax-m2.5-free. Только id, уже присутствующие в этом каталоге, были перепроверены как отдающие собственные веса. Никогда не добавляйте псевдоним Septor без сравнения id отвечающей модели.",
   "targets": []
  },
  {
   "slug": "septor-gemma-daily-free",
-  "title": "Shared daily free-model allowance",
+  "title": "Общее дневное allowance бесплатных моделей",
   "severity": "info",
-  "body": "This named Gemma route returned a matching model ID and usage.cost=0. It shares the provider daily free allowance; the separate signup credit is not recurring. No tool or vision capability was advertised for this route.",
+  "body": "Этот именованный маршрут Gemma вернул совпадающий id модели и usage.cost=0. Он делит дневное бесплатное allowance провайдера; отдельный кредит за регистрацию не повторяется. Для этого маршрута не заявлены возможности инструментов или зрения.",
   "targets": []
  },
  {
   "slug": "clod-shared-daily-free",
-  "title": "Shared daily free requests",
+  "title": "Общие дневные бесплатные запросы",
   "severity": "info",
-  "body": "CLōD grants 100 requests per day across eligible free models, automatically replenished, with no card required. This is daily, not monthly, and not a separate grant per model. Use the exact friendly model IDs including spaces. Only four routes returned consistent upstream identities in live tests; Llama and Trinity aliases that substituted Gemma are excluded. Matching response IDs do not independently verify the served weights. Context and tool support are not claimed without provider-specific evidence.",
+  "body": "CLōD даёт 100 запросов в день по подходящим бесплатным моделям, автоматически пополняемых, без карты. Это дневной, а не месячный лимит, и не отдельный грант на модель. Используйте точные «дружественные» id моделей, включая пробелы. Только четыре маршрута вернули согласованные идентичности апстрима в живых тестах; псевдонимы Llama и Trinity, подменяющие Gemma, исключены. Совпадающие id ответов не являются независимой проверкой отдаваемых весов. Контекст и поддержка инструментов не заявляются без подтверждений от провайдера.",
   "targets": []
  },
  {
   "slug": "speechify-shared-monthly-characters",
-  "title": "Monthly free text-to-speech characters",
+  "title": "Месячные бесплатные символы синтеза речи",
   "severity": "info",
-  "body": "Speechify Free includes 500,000 characters per month shared across TTS models, with no card required. Free usage pauses when exhausted. Characters are not tokens and are not a grant per model. Both Simba 3.0 and Simba 3.2 generated valid MP3 audio. Use the native TTS adapter; these are not chat models. API version 2026-09-08, default tested voice alec. See https://speechify.ai/pricing and the workspace allowance.",
+  "body": "Speechify Free включает 500 000 символов в месяц, общих для моделей TTS, без карты. Бесплатное использование приостанавливается при исчерпании. Символы — не токены и не грант на модель. И Simba 3.0, и Simba 3.2 сгенерировали корректный MP3. Используйте нативный адаптер TTS; это не чат-модели. Версия API 2026-09-08, протестированный голос по умолчанию — alec. См. https://speechify.ai/pricing и allowance в рабочем пространстве.",
   "targets": []
  },
  {
   "slug": "router9-shared-monthly-credit",
-  "title": "Shared monthly free credits",
+  "title": "Общие месячные бесплатные кредиты",
   "severity": "info",
-  "body": "Router9 Free grants 10,000 credits (about $1) per monthly billing period, shared across API keys and Studio usage. The allowance renews on the account signup anniversary, not necessarily the first of the month, and unused credits do not roll over. Paid prepaid overage is outside the free allowance. Verified against current provider documentation November 3, 2026. https://www.router9.com/docs/token-plan/credits",
+  "body": "Router9 Free даёт 10 000 кредитов (около $1) за месячный биллинговый период, общих для API-ключей и использования Studio. Allowance обновляется в годовщину регистрации аккаунта, не обязательно первого числа месяца, и неиспользованные кредиты не переносятся. Платное превышение выходит за пределы бесплатного allowance. Проверено по текущей документации провайдера 3 ноября 2026. https://www.router9.com/docs/token-plan/credits",
   "targets": []
  },
  {
   "slug": "router9-deepseek-flash-0731-alias",
-  "title": "Unversioned route resolves to 0731",
+  "title": "Маршрут без версии разрешается в 0731",
   "severity": "info",
-  "body": "On September 14, 2026, deepseek/deepseek-v4-flash returned a valid completion identifying deepseek/deepseek-v4-flash-0731. The public free-model listing still labels this route 0423. The catalog displays the observed 0731 revision while preserving the tested request ID. Response identifiers are provider assertions, not independent verification of weights.",
+  "body": "14 сентября 2026 deepseek/deepseek-v4-flash вернул корректное завершение, идентифицирующее deepseek/deepseek-v4-flash-0731. Публичный список бесплатных моделей по-прежнему помечает этот маршрут как 0423. Каталог показывает наблюдаемую ревизию 0731, сохраняя протестированный id запроса. Идентификаторы ответа — это утверждения провайдера, а не независимая проверка весов.",
   "targets": []
  },
  {
   "slug": "airforce-free-plan-limits",
-  "title": "Free plan is 1 request per minute",
+  "title": "Бесплатный план — 1 запрос в минуту",
   "severity": "info",
-  "body": "Api.Airforce Free grants 1,000 requests per day at 1 request per minute per account with per-model token caps and no card. The 21 listed routes returned matching model IDs on September 15. kimi-k2.7-code requires a paid plan; gpt-oss-120b, Mistral Large and Mistral Medium returned 503 and are excluded. Most routes are proxied Mistral free-plan models; treat them as sharing that upstream capacity.",
+  "body": "Api.Airforce Free даёт 1000 запросов в день при 1 запросе в минуту на аккаунт с лимитами токенов на модель и без карты. 21 перечисленный маршрут вернул совпадающие id моделей 15 сентября. kimi-k2.7-code требует платного плана; gpt-oss-120b, Mistral Large и Mistral Medium вернули 503 и исключены. Большинство маршрутов — проксированные модели бесплатного плана Mistral; считайте, что они делят эту ёмкость апстрима.",
   "targets": []
  },
  {
   "slug": "dreamprompting-failover-router",
-  "title": "Pooled fail-over router; most routes substitute models",
+  "title": "Пул-роутер с failover; большинство маршрутов подменяют модели",
   "severity": "warning",
-  "body": "DreamPrompting pools upstream free tiers and fails over between them. Free is 500,000 tokens and 5,000 requests per rolling 24 hours, 100 requests per minute per IP, no card. Only the nine listed routes returned the requested model on September 15 (retried twice). The other 19 routes (Cohere, Gemini, Qwen, Llama, Granite, Mistral Small and Large, gemma-4) consistently served Nemotron 3 Super, gpt-oss-120b or Codestral instead and are excluded. Prompts may be stored or publicly shared per the provider.",
+  "body": "DreamPrompting объединяет бесплатные тарифы апстримов и переключается между ними при сбоях. Free — это 500 000 токенов и 5000 запросов за скользящие 24 часа, 100 запросов в минуту на IP, без карты. Только девять перечисленных маршрутов вернули запрошенную модель 15 сентября (две повторные попытки). Остальные 19 маршрутов (Cohere, Gemini, Qwen, Llama, Granite, Mistral Small и Large, gemma-4) стабильно отдавали вместо этого Nemotron 3 Super, gpt-oss-120b или Codestral и исключены. Промпты могут храниться или публично публиковаться согласно провайдеру.",
   "targets": []
  },
  {
   "slug": "waterfall-free-routes",
-  "title": "Free routes depend on upstream availability",
+  "title": "Бесплатные маршруты зависят от доступности апстрима",
   "severity": "info",
-  "body": "Waterfall serves -free routes at no charge with no card under unpublished community rate limits. The ten listed routes returned matching model IDs on September 15. Twelve other -free routes (gemma-4 variants, nemotron-3-ultra, content-safety, laguna-xs, north-mini-code, dots-3, glm-5.2, ling-fin) returned 503 upstream_unavailable on two attempts and are not listed; inkling routes are forbidden and Lyria routes require payment.",
+  "body": "Waterfall обслуживает маршруты -free бесплатно без карты в рамках непубличных общественных лимитов. Десять перечисленных маршрутов вернули совпадающие id моделей 15 сентября. Двенадцать других маршрутов -free (варианты gemma-4, nemotron-3-ultra, content-safety, laguna-xs, north-mini-code, dots-3, glm-5.2, ling-fin) вернули 503 upstream_unavailable за две попытки и не перечислены; маршруты inkling запрещены, а маршруты Lyria требуют оплаты.",
   "targets": []
  },
  {
   "slug": "logfare-fair-use-logging",
-  "title": "Fair-use free tier funded by logging all traffic",
+  "title": "Бесплатный тариф fair-use, финансируемый логированием всего трафика",
   "severity": "warning",
-  "body": "Logfare offers registered accounts unmetered fair-use access with no card, funded by logging every request for research; do not send private data. Only logfare/auto and gemma-4-26b are free-tier routes; glm-5.3, glm-5.3-flash, kimi-k3, kimi-k2.6, qwen-3.8-27b and moondream3.1 return 403 premium. mimo-v2.5 hit an account rate limit twice and is excluded. Usage reports a neurons field. Responses include reasoning content.",
+  "body": "Logfare предлагает зарегистрированным аккаунтам безлимитный доступ в рамках fair-use без карты, финансируемый логированием каждого запроса для исследований; не отправляйте приватные данные. Только logfare/auto и gemma-4-26b — маршруты бесплатного тарифа; glm-5.3, glm-5.3-flash, kimi-k3, kimi-k2.6, qwen-3.8-27b и moondream3.1 возвращают 403 premium. mimo-v2.5 дважды попал на лимит аккаунта и исключён. Отчёт об использовании содержит поле neurons. Ответы включают содержимое рассуждений.",
   "targets": []
  },
  {
   "slug": "aclide-shared-monthly-credit",
-  "title": "Shared monthly free usage credits",
+  "title": "Общие месячные бесплатные кредиты использования",
   "severity": "info",
-  "body": "ACLIDE Free includes €20 of internal usage credits renewed monthly with no payment card required. This is one account-wide allowance, not a separate grant per model or a cash token budget. These four routes passed text and function-call tests with matching returned model IDs. The native Responses adapter buffers streaming replies until completion. Vision and context limits are not claimed without route-specific verification. Matching response IDs do not independently authenticate the served weights. See https://aclide.com/en/pricing and https://aclide.com/en/documentation.",
+  "body": "ACLIDE Free включает €20 внутренних кредитов использования, обновляемых ежемесячно, без платёжной карты. Это одно общее allowance на аккаунт, а не отдельный грант на модель и не денежный бюджет токенов. Эти четыре маршрута прошли тесты текста и вызова функций с совпадающими id возвращённых моделей. Нативный адаптер Responses буферизует потоковые ответы до завершения. Лимиты зрения и контекста не заявляются без проверки конкретного маршрута. Совпадающие id ответов не являются независимой аутентификацией отдаваемых весов. См. https://aclide.com/en/pricing и https://aclide.com/en/documentation.",
   "targets": []
  },
  {
   "slug": "moondream-shared-monthly-credits",
-  "title": "Shared $5 monthly hosted usage credits",
+  "title": "Общие месячные кредиты хостинга на $5",
   "severity": "info",
-  "body": "Moondream Cloud Free includes $5 per workspace in recurring monthly usage credits, shared across models; usage beyond that allowance is metered. Both listed routes passed live vision and streaming tests through the adapter on 2026-09-22. Images must be base64 data URLs; remote image URLs, tool calling and stop sequences are unsupported. Output is limited by the upstream API to 4096 tokens including reasoning. Context and request-rate limits are not claimed without verification. This uses the hosted BYOK API, not self-hosted weights. Sources: https://moondream.ai/pricing and https://docs.moondream.ai/openai/.",
+  "body": "Moondream Cloud Free включает $5 на рабочее пространство в виде повторяющихся месячных кредитов использования, общих для моделей; использование сверх этого allowance тарифицируется. Оба перечисленных маршрута прошли живые тесты зрения и потоковой передачи через адаптер 2026-09-22. Изображения должны быть base64 data URL; удалённые URL изображений, вызов инструментов и stop-последовательности не поддерживаются. Вывод ограничен API апстрима до 4096 токенов включая рассуждения. Лимиты контекста и частоты запросов не заявляются без проверки. Используется хостинговый BYOK API, а не собственные веса. Источники: https://moondream.ai/pricing и https://docs.moondream.ai/openai/.",
   "targets": []
  },
  {
   "slug": "speka-shared-monthly-credit",
-  "title": "Shared monthly free credits",
+  "title": "Общие месячные бесплатные кредиты",
   "severity": "info",
-  "body": "Speka Free includes $1 of model usage renewed monthly, shared across chat and embeddings, not a separate grant per model. Paid usage beyond the grant may apply according to account billing settings. Text inference and embeddings were tested on 2026-09-24; untested tool and vision capabilities are not enabled. Matching model IDs do not independently authenticate served weights. See https://speka.me/pricing and https://speka.me/docs.",
+  "body": "Speka Free включает $1 использования моделей, обновляемый ежемесячно, общий для чата и эмбеддингов, а не отдельный грант на модель. Платное использование сверх гранта может применяться согласно настройкам биллинга аккаунта. Текстовая генерация и эмбеддинги протестированы 2026-09-24; непроверенные возможности инструментов и зрения не включены. Совпадающие id моделей не являются независимой аутентификацией отдаваемых весов. См. https://speka.me/pricing и https://speka.me/docs.",
   "targets": []
  },
  {
   "slug": "llmtr-renewable-free-quota",
-  "title": "Renewable free-model quotas",
+  "title": "Возобновляемые квоты бесплатных моделей",
   "severity": "info",
-  "body": "Selected LLMTR routes are zero-priced with daily or rolling request quotas, not monthly cash credits. Motif 3 replenishes each allowance after 24 hours. New accounts have reduced free allowances until 24 hours old; no top-up is required to wait for that increase. Exact account caps are not assumed. Text completions passed on 2026-09-29; tool and vision flags remain off until separately tested. The public roster also includes paid, temporary and BYOK-only models which are not included here. See https://llmtr.com/docs/en/migration/openai-openrouter/ and https://llmtr.com/docs/en/gateway/motif-3/.",
+  "body": "Избранные маршруты LLMTR имеют нулевую цену с дневными или скользящими квотами запросов, а не месячными денежными кредитами. Motif 3 пополняет каждое allowance через 24 часа. У новых аккаунтов урезанные бесплатные allowance, пока им не исполнится 24 часа; для ожидания этого увеличения пополнение не требуется. Точные лимиты аккаунта не предполагаются. Текстовые завершения прошли 2026-09-29; флаги инструментов и зрения остаются выключенными до отдельного теста. Публичный состав также включает платные, временные и BYOK-only модели, которые здесь не включены. См. https://llmtr.com/docs/en/migration/openai-openrouter/ и https://llmtr.com/docs/en/gateway/motif-3/.",
   "targets": []
  },
  {
   "slug": "gizmo-monthly-free-text",
-  "title": "Shared monthly free-model requests",
+  "title": "Общие месячные запросы бесплатных моделей",
   "severity": "info",
-  "body": "Gizmo Free includes 1,000 zero-cost-model API requests per calendar month, shared by account and reset on the first day UTC. Only tested :free routes are included. The chat endpoint accepts text only: tools, image/audio messages and structured output are unsupported. Six exact-model routes returned valid text with usage.cost=0 on 2026-10-03. Selected adapter chat and streaming checks also passed. Paid-model weekly credits did not bypass the account payment-method requirement. https://gizmoplatforms.com/developers?tab=docs",
+  "body": "Gizmo Free включает 1000 API-запросов к моделям с нулевой стоимостью за календарный месяц, общих на аккаунт и сбрасываемых в первый день по UTC. Включены только протестированные маршруты :free. Эндпоинт чата принимает только текст: инструменты, сообщения с изображениями/аудио и структурированный вывод не поддерживаются. Шесть маршрутов с точной моделью вернули корректный текст с usage.cost=0 2026-10-03. Отдельные проверки чата и потоковой передачи через адаптер также прошли. Недельные кредиты платных моделей не обошли требование платёжного метода аккаунта. https://gizmoplatforms.com/developers?tab=docs",
   "targets": []
  },
  {
   "slug": "blockrun-free-identity-guard",
-  "title": "Zero-priced routes; exact-model guard",
+  "title": "Маршруты с нулевой ценой; защита точной модели",
   "severity": "info",
-  "body": "Ongoing zero-priced, rate-limited routes, not a monthly credit grant. These four routes returned their requested model IDs and valid text on 2026-10-03; inference ledger costs settled at $0 on a zero-funded account. BlockRun may substitute another free model when capacity is unavailable; FreeLLMAPI v0.13.4 rejects substitutions rather than mislabeling responses. Tool and vision flags remain off until tested separately. https://blockrun.ai/free and https://blockrun.ai/docs/getting-started/enterprise-api",
+  "body": "Постоянные маршруты с нулевой ценой и ограничением скорости, а не месячный грант кредитов. Эти четыре маршрута вернули запрошенные id моделей и корректный текст 2026-10-03; издержки в журнале генерации составили $0 на аккаунте с нулевым балансом. BlockRun может подменить другой бесплатной моделью, когда нет ёмкости; FreeLLMAPI v0.13.4 отклоняет подмены, а не помечает ответы неверно. Флаги инструментов и зрения остаются выключенными до отдельного теста. https://blockrun.ai/free и https://blockrun.ai/docs/getting-started/enterprise-api",
   "targets": []
  },
  {
   "slug": "llmtr-agnes-rolling-free-oct04",
-  "title": "Free allowance replenishes after 24 hours",
+  "title": "Бесплатное allowance пополняется через 24 часа",
   "severity": "info",
-  "body": "Agnes 2.5 Flash and 3.0 Flash are zero-priced on LLMTR. Each successful request replenishes after 24 hours; this is a rolling request quota, not monthly cash credits. Matching-model text completions passed on October 4, 2026. Exact account limits are not assumed. Tool and vision flags remain off until separately tested. See https://llmtr.com/docs/en/gateway/agnes/.",
+  "body": "Agnes 2.5 Flash и 3.0 Flash имеют нулевую цену у LLMTR. Каждый успешный запрос пополняется через 24 часа; это скользящая квота запросов, а не месячные денежные кредиты. Текстовые завершения с совпадающей моделью прошли 4 октября 2026. Точные лимиты аккаунта не предполагаются. Флаги инструментов и зрения остаются выключенными до отдельного теста. См. https://llmtr.com/docs/en/gateway/agnes/.",
   "targets": []
  },
  {
   "slug": "blaze-free-daily-oct05",
-  "title": "Shared daily free allowance",
+  "title": "Общее дневное бесплатное allowance",
   "severity": "info",
-  "body": "BlazeAPI Free includes 200,000 shared tokens per day, with email verification. This is a daily allowance, not monthly credits or a per-model grant. All eight listed routes returned valid, matching-model text completions on October 5, 2026 with blaze_plan=free and blaze_billing=plan. Use https://api.blazeapi.org/paid/v1 even on Free. Provider metadata advertises a 128,000-token context and 16,000-token maximum output for these routes; tools, vision and streaming were not verified in this audit. Optional paid balances and upgrades are outside this allowance. See https://blazeapi.org/pricing.",
+  "body": "BlazeAPI Free включает 200 000 общих токенов в день с подтверждением email. Это дневное allowance, а не месячные кредиты и не грант на модель. Все восемь перечисленных маршрутов вернули корректные текстовые завершения с совпадающей моделью 5 октября 2026 при blaze_plan=free и blaze_billing=plan. Используйте https://api.blazeapi.org/paid/v1 даже на Free. Метаданные провайдера заявляют контекст 128 000 токенов и максимум вывода 16 000 токенов для этих маршрутов; инструменты, зрение и потоковая передача в этом аудите не проверялись. Необязательные платные балансы и апгрейды вне этого allowance. См. https://blazeapi.org/pricing.",
   "targets": []
  },
  {
   "slug": "typhoon-free-research",
-  "title": "Ongoing free research API",
+  "title": "Постоянный бесплатный исследовательский API",
   "severity": "info",
-  "body": "Typhoon provides an ongoing, rate-limited research API, not monthly credits or a production SLA. Usage data is collected to improve the models and API; review the provider data-use terms before sending sensitive content. Chat, streaming, tool calling and both ASR endpoints were smoke-tested on October 7, 2026. The Isan model was tested with standard Thai speech, not an Isan accuracy benchmark. See https://docs.opentyphoon.ai/en/faq/ and https://docs.opentyphoon.ai/en/asr/.",
+  "body": "Typhoon предоставляет постоянный исследовательский API с ограничением скорости, а не месячные кредиты или продакшен SLA. Данные об использовании собираются для улучшения моделей и API; ознакомьтесь с условиями использования данных провайдера перед отправкой чувствительного контента. Чат, потоковая передача, вызов инструментов и оба эндпоинта ASR были проверены смоук-тестами 7 октября 2026. Модель Isan тестировалась на стандартной тайской речи, а не как бенчмарк точности Isan. См. https://docs.opentyphoon.ai/en/faq/ и https://docs.opentyphoon.ai/en/asr/.",
   "targets": []
  },
  {
   "slug": "electronhub-speech-weekly-credit",
-  "title": "Speech shares weekly free credits",
+  "title": "Речь делит недельные бесплатные кредиты",
   "severity": "info",
-  "body": "ElectronHub Free supplies $0.25 each week across eligible models; these speech routes share that wallet with chat. Tests used no purchased balance. Gemini speech returns WAV; HUMAIN returns MP3. Update the application to a build with ElectronHub speech support. See https://docs.electronhub.ai/billing/credits.",
+  "body": "ElectronHub Free предоставляет $0.25 каждую неделю для подходящих моделей; эти маршруты речи делят этот кошелёк с чатом. В тестах не использовался купленный баланс. Gemini speech возвращает WAV; HUMAIN — MP3. Обновите приложение до сборки с поддержкой речи ElectronHub. См. https://docs.electronhub.ai/billing/credits.",
   "targets": []
  },
  {
   "slug": "plugsky-permanent-free-aliases",
-  "title": "Permanent free aliases, shared fair use",
+  "title": "Постоянные бесплатные псевдонимы, общий fair use",
   "severity": "info",
-  "body": "Plugsky Free includes Micro and Lite chat/JSON aliases without a card. Free trials were retired in November 2026. Shared fair-use rate limits apply, not a separate monthly credit grant per model. Backing models may change or fail over; streaming can identify the underlying upstream. Chat, JSON mode and streaming were tested October 8, 2026; funding terms rechecked November 7, 2026. Tools and vision remain disabled without Free-plan route-specific verification. Image generation is paid-only. https://plugsky.com/docs",
+  "body": "Plugsky Free включает псевдонимы чата/JSON Micro и Lite без карты. Бесплатные пробные периоды были закрыты в ноябре 2026. Действуют общие лимиты fair-use, а не отдельный месячный грант кредитов на модель. Базовые модели могут меняться или переключаться при сбоях; потоковая передача может выявить апстрим. Чат, режим JSON и потоковая передача протестированы 8 октября 2026; условия финансирования перепроверены 7 ноября 2026. Инструменты и зрение остаются отключёнными без проверки конкретного маршрута бесплатного плана. Генерация изображений только платная. https://plugsky.com/docs",
   "targets": []
  },
  {
   "slug": "inferbase-managed-free-allowance",
-  "title": "Shared monthly and daily free allowance",
+  "title": "Общее месячное и дневное бесплатное allowance",
   "severity": "info",
-  "body": "Inferbase Free needs no card. The shared account allowance is 5,000 requests/month, also capped at 100 managed requests and $0.50 of model usage/day. Free managed chat permits 8,192 input and 1,024 output tokens per request. Counts are shared, not per-model grants. Model IDs including FP8 and Turbo variants are explicit; a changed response identity fails rather than silently substituting another model. Update FreeLLMAPI to a build with the Inferbase adapter. See https://inferbase.ai/pricing.",
+  "body": "Inferbase Free не требует карты. Общее allowance аккаунта — 5000 запросов/месяц, также ограничено 100 управляемыми запросами и $0.50 использования моделей/день. Бесплатный управляемый чат допускает 8192 входных и 1024 выходных токена на запрос. Счётчики общие, а не гранты на модель. Id моделей, включая варианты FP8 и Turbo, явные; изменённая идентичность ответа приводит к ошибке, а не к тихой подмене другой моделью. Обновите FreeLLMAPI до сборки с адаптером Inferbase. См. https://inferbase.ai/pricing.",
   "targets": []
  },
  {
   "slug": "simplellm-shared-free-model-quota",
-  "title": "Shared hourly and daily free-model quota",
+  "title": "Общая часовая и дневная квота бесплатных моделей",
   "severity": "info",
-  "body": "Only the selected free aliases qualify. Tests ran with zero purchased balance and cost_sc=0. Account-reported free quotas are shared across models: 100 requests/hour, 1,000/day, 50K tokens/hour and 500K/day at verification; account limits may change. This is renewable free access, not a monthly dollar grant. Update FreeLLMAPI to a build with the SimpleLLM adapter. See https://simplellm.eu/docs/limits.html.",
+  "body": "Подходят только выбранные бесплатные псевдонимы. Тесты проводились с нулевым купленным балансом и cost_sc=0. Заявленные аккаунтом бесплатные квоты общие для моделей: 100 запросов/час, 1000/день, 50K токенов/час и 500K/день на момент проверки; лимиты аккаунта могут меняться. Это возобновляемый бесплатный доступ, а не месячный денежный грант. Обновите FreeLLMAPI до сборки с адаптером SimpleLLM. См. https://simplellm.eu/docs/limits.html.",
   "targets": []
  },
  {
   "slug": "freeai-shared-daily-allowance",
-  "title": "Shared daily free allowance",
+  "title": "Общее дневное бесплатное allowance",
   "severity": "info",
-  "body": "Free accounts share 30,000 internal tokens per day and 1,000 API requests per month across eligible self-hosted models. No card is required. These are shared account allowances, not grants per model. Kokoro returns WAV audio; other formats are not supported by this adapter. Automatic key validation is inconclusive because the tested public endpoints did not distinguish valid and bogus credentials. Use your own Free.ai key for generation. Verified 2026-10-11 against the free-account dashboard and live Kokoro output. https://free.ai/api/ https://free.ai/account/#api-keys",
+  "body": "Бесплатные аккаунты делят 30 000 внутренних токенов в день и 1000 API-запросов в месяц по подходящим self-hosted моделям. Карта не требуется. Это общие allowance аккаунта, а не гранты на модель. Kokoro возвращает аудио WAV; другие форматы этим адаптером не поддерживаются. Автоматическая проверка ключа неубедительна, так как протестированные публичные эндпоинты не различали валидные и фиктивные учётные данные. Используйте собственный ключ Free.ai для генерации. Проверено 2026-10-11 по дашборду бесплатного аккаунта и живому выводу Kokoro. https://free.ai/api/ https://free.ai/account/#api-keys",
   "targets": []
  },
  {
   "slug": "or-ultra-hangs",
-  "title": "OpenRouter ultra route hangs",
+  "title": "Маршрут OpenRouter ultra зависает",
   "severity": "warning",
-  "body": "nemotron-3-ultra (550B) on OpenRouter takes 180s+ even on trivial prompts (heavily congested), so its OR row is seeded disabled. Use the OpenCode Zen route instead.",
+  "body": "nemotron-3-ultra (550B) на OpenRouter занимает 180 с+ даже на тривиальных промптах (сильная перегрузка), поэтому её строка OR заведена отключённой. Используйте вместо неё маршрут OpenCode Zen.",
   "targets": []
  },
  {
   "slug": "pollinations-degraded",
-  "title": "Zero-priced community routes can rotate",
+  "title": "Общественные маршруты с нулевой ценой могут ротироваться",
   "severity": "warning",
-  "body": "These are community routes: individual publishers (e.g. AkshayCoder48 \"FreeAIXYZ\", NamanSoni78, morriszdweck) register relays in Pollinations’ registry, and the catalog lists only the ones priced at zero Pollen. A publisher can re-price, rotate or withdraw a route, and Pollinations can delist it from the public registry, without notice; delisted routes may keep answering for a while. Use the 10 RPM per-user ceiling shown in the catalog and expect occasional fail-over.",
+  "body": "Это общественные маршруты: отдельные публикаторы (например, AkshayCoder48 «FreeAIXYZ», NamanSoni78, morriszdweck) регистрируют релеи в реестре Pollinations, и каталог перечисляет только те, что с ценой ноль Pollen. Публикатор может изменить цену, ротировать или отозвать маршрут, а Pollinations может удалить его из публичного реестра без предупреждения; удалённые маршруты могут ещё какое-то время отвечать. Используйте потолок 10 RPM на пользователя из каталога и ожидайте периодических переключений при сбоях.",
   "targets": []
  },
  {
   "slug": "zen-promo-roster",
-  "title": "Limited-time promo, roster rotates",
+  "title": "Промо ограниченного времени, состав ротируется",
   "severity": "warning",
-  "body": "OpenCode Zen free models are explicitly limited-time promotional access (\"available for a limited time\" per the docs), not a recurring quota. The roster rotates: qwen3.6-plus and minimax-m3 promos already ended. Expect any row here to die without notice; prompts/outputs may be used for model improvement.",
+  "body": "Бесплатные модели OpenCode Zen явно являются промо-доступом ограниченного времени («available for a limited time» по документации), а не повторяющейся квотой. Состав ротируется: промо qwen3.6-plus и minimax-m3 уже закончились. Ожидайте, что любая строка здесь может исчезнуть без предупреждения; промпты/выводы могут использоваться для улучшения моделей.",
   "targets": []
  },
  {
   "slug": "opencode-responses-only",
-  "title": "Responses API only",
+  "title": "Только Responses API",
   "severity": "warning",
-  "body": "OpenCode Zen exposes this model through POST /v1/responses rather than /v1/chat/completions. Clients and adapters must use the Responses API transport.",
+  "body": "OpenCode Zen открывает эту модель через POST /v1/responses, а не /v1/chat/completions. Клиенты и адаптеры должны использовать транспорт Responses API.",
   "targets": []
  },
  {
   "slug": "zen-serves-ultra-fast",
-  "title": "Zen serves the 550B fast",
+  "title": "Zen отдаёт 550B быстро",
   "severity": "info",
-  "body": "OpenCode Zen serves nemotron-3-ultra in ~2s with working tool calls where the OpenRouter route hangs — the live-verified path for this model.",
+  "body": "OpenCode Zen отдаёт nemotron-3-ultra примерно за 2 с с рабочими вызовами инструментов там, где маршрут OpenRouter зависает — проверенный вживую путь для этой модели.",
   "targets": []
  },
  {
   "slug": "aihorde-behemoth-slow",
-  "title": "123B has heavy queue (seeded disabled)",
+  "title": "У 123B большая очередь (заведена отключённой)",
   "severity": "warning",
-  "body": "Behemoth-X-123B has deep queue depth (50s+ ETA even on trivial prompts). Seeded disabled; enable only if minute-scale latency is acceptable.",
+  "body": "Behemoth-X-123B имеет большую глубину очереди (ETA 50 с+ даже на тривиальных промптах). Заведена отключённой; включайте только если задержка в минутах приемлема.",
   "targets": []
  },
  {
   "slug": "hy3-limited-free",
-  "title": "Free route can change",
+  "title": "Бесплатный маршрут может измениться",
   "severity": "warning",
-  "body": "Tencent Hy3 is currently free on these routes, but provider announcements describe some access as limited-time promotional availability. Monitor before aging into the monthly catalog.",
+  "body": "Tencent Hy3 сейчас бесплатна на этих маршрутах, но объявления провайдера описывают часть доступа как промо ограниченного времени. Следите перед добавлением в месячный каталог.",
   "targets": []
  },
  {
   "slug": "hf-tiny-credit",
-  "title": "Small $0.10/month routed credit",
+  "title": "Небольшой маршрутизируемый кредит $0.10/мес",
   "severity": "warning",
-  "body": "HuggingFace Inference Providers grants only ~$0.10/month of routed credit on the free tier (PRO is $2/month). Enough for light experimentation; exhausts quickly. Credits apply only to HF-routed requests.",
+  "body": "HuggingFace Inference Providers даёт лишь ~$0.10/мес маршрутизируемого кредита на бесплатном тарифе (PRO — $2/мес). Достаточно для лёгких экспериментов; быстро исчерпывается. Кредиты применяются только к запросам через маршрутизацию HF.",
   "targets": []
  },
  {
   "slug": "github-free-quota",
-  "title": "Daily GitHub Models free quota",
+  "title": "Дневная бесплатная квота GitHub Models",
   "severity": "info",
-  "body": "GitHub Models free API quotas reset daily and are shared by rate-limit tier: low-tier models allow 15 RPM / 150 requests per day, high-tier models 10 RPM / 50 per day, and DeepSeek R1 1 RPM / 8 per day. Intended for experimentation, not production.",
+  "body": "Бесплатные квоты API GitHub Models сбрасываются ежедневно и общие по уровню лимита: модели низкого уровня допускают 15 RPM / 150 запросов в день, высокого — 10 RPM / 50 в день, а DeepSeek R1 — 1 RPM / 8 в день. Предназначено для экспериментов, а не для продакшена.",
   "targets": []
  },
  {
   "slug": "modelscope-aliyun-binding",
-  "title": "Requires Alibaba Cloud (China) account binding",
+  "title": "Требует привязки аккаунта Alibaba Cloud (Китай)",
   "severity": "warning",
-  "body": "Free, but requires binding your ModelScope account to an Alibaba Cloud CHINA-site (cn) account with Chinese real-name verification — international (alibabacloud.com) accounts do not qualify (maintainer-confirmed). The API token mints without the binding, but every call then fails with `401 please bind your alibaba cloud account before use`.",
+  "body": "Бесплатно, но требует привязки вашего аккаунта ModelScope к аккаунту Alibaba Cloud сайта Китая (cn) с китайской верификацией по реальному имени — международные аккаунты (alibabacloud.com) не подходят (подтверждено сопровождающим). API-токен создаётся без привязки, но затем каждый вызов падает с 401 please bind your alibaba cloud account before use.",
   "targets": []
  },
  {
   "slug": "bai-limited-time-free",
-  "title": "Limited-time 0-credit promotion",
+  "title": "Промо 0 кредитов ограниченного времени",
   "severity": "warning",
-  "body": "B.AI currently bills selected launch models at 0 Credits under limited-time promotions. B.AI says standard pricing resumes when an offer ends; re-check pricing before use after any provider notice.",
+  "body": "B.AI сейчас списывает за избранные стартовые модели 0 кредитов в рамках промо ограниченного времени. B.AI заявляет, что стандартные цены возвращаются по окончании предложения; перепроверяйте цены перед использованием после любого уведомления провайдера.",
   "targets": []
  },
  {
   "slug": "cn-real-name-verification",
-  "title": "Requires Chinese real-name verification",
+  "title": "Требует китайской верификации по реальному имени",
   "severity": "warning",
-  "body": "Free, but the cloud account must pass Chinese real-name verification (实名认证) — normally a mainland ID or business licence — before the key will serve traffic. A key can usually be created without it, and then every call fails on auth or permission. Baidu Qianfan, Volcengine Ark and iFlytek Spark all sit behind this gate. LongCat is the exception: its platform accepts an email signup from outside mainland China.",
+  "body": "Бесплатно, но облачный аккаунт должен пройти китайскую верификацию по реальному имени (实名认证) — обычно материковый ID или бизнес-лицензия — прежде чем ключ начнёт обслуживать трафик. Ключ обычно можно создать без неё, и тогда каждый вызов падает на аутентификации или правах. Baidu Qianfan, Volcengine Ark и iFlytek Spark все находятся за этим барьером. LongCat — исключение: её платформа принимает регистрацию по email из-за пределов материкового Китая.",
   "targets": []
  },
  {
   "slug": "sail-monthly-credit-wallet",
-  "title": "Monthly credit requires a payment method",
+  "title": "Месячный кредит требует платёжного метода",
   "severity": "warning",
-  "body": "Sail grants $5 in free credits each month only while a payment method is attached. Usage becomes pay-as-you-go after that credit is exhausted, so configure Sail spend controls and monitor the account balance. Requests run as background jobs and may remain queued for several minutes.",
+  "body": "Sail даёт $5 бесплатных кредитов каждый месяц только пока привязан платёжный метод. После исчерпания этого кредита использование становится pay-as-you-go, поэтому настройте лимиты расходов Sail и следите за балансом аккаунта. Запросы выполняются как фоновые задачи и могут оставаться в очереди несколько минут.",
   "targets": []
  },
  {
   "slug": "experiential-shared-monthly-credit",
-  "title": "Shared monthly Free-plan credits",
+  "title": "Общие месячные кредиты бесплатного плана",
   "severity": "info",
-  "body": "Experiential publishes 500 Free-plan credits each month at one cent per credit ($5 shared across hosted models). Check your plan and balance in the provider dashboard; successful inference alone does not distinguish monthly, welcome or purchased credits. BYOK usage and optional paid top-ups are outside the free grant. Text inference was tested; other capability flags come from the provider roster.",
+  "body": "Experiential публикует 500 кредитов бесплатного плана каждый месяц по одному центу за кредит ($5 общих для хостинговых моделей). Проверьте свой план и баланс в дашборде провайдера; одна только успешная генерация не различает месячные, приветственные или купленные кредиты. Использование BYOK и необязательные платные пополнения вне бесплатного гранта. Текстовая генерация протестирована; остальные флаги возможностей взяты из состава провайдера.",
   "targets": []
  },
  {
   "slug": "blaze-shared-daily-free",
-  "title": "Daily free tokens require Discord verification",
+  "title": "Дневные бесплатные токены требуют верификации в Discord",
   "severity": "info",
-  "body": "BlazeAPI Free grants 200,000 tokens daily shared across free-plan routes. Join its Discord and complete free-tier verification. These three named routes passed ordinary and streaming requests with plan=free and zero paid balance. Use https://api.blazeapi.org/paid/v1 even on the Free plan. Per-token price metadata describes paid usage; the tested requests used the free plan. A transient 503 is not evidence of paid access. Optional paid balances and upgrades are outside this free allowance.",
+  "body": "BlazeAPI Free даёт 200 000 токенов в день, общих для маршрутов бесплатного плана. Присоединитесь к его Discord и пройдите верификацию бесплатного тарифа. Эти три именованных маршрута прошли обычные и потоковые запросы с plan=free и нулевым платным балансом. Используйте https://api.blazeapi.org/paid/v1 даже на бесплатном плане. Метаданные цены за токен описывают платное использование; протестированные запросы использовали бесплатный план. Временный 503 не является доказательством платного доступа. Необязательные платные балансы и апгрейды вне этого бесплатного allowance.",
   "targets": []
  },
  {
   "slug": "sail-glm52-is-glm53-alias",
-  "title": "Legacy GLM 5.2 ID resolves to GLM 5.3",
+  "title": "Устаревший id GLM 5.2 разрешается в GLM 5.3",
   "severity": "warning",
-  "body": "The legacy zai-org/GLM-5.2-FP8 request ID returned zai-org/GLM-5.3 in the September 12 live test. It is retained as an explicitly labeled compatibility alias, not a separate GLM-5.2 model or a new GLM-5.3 addition. Use the existing canonical GLM-5.3 row for new integrations.",
+  "body": "Устаревший id запроса zai-org/GLM-5.2-FP8 вернул zai-org/GLM-5.3 в живом тесте 12 сентября. Он сохранён как явно помеченный псевдоним совместимости, а не отдельная модель GLM-5.2 или новое дополнение GLM-5.3. Используйте существующую каноническую строку GLM-5.3 для новых интеграций.",
   "targets": []
  },
  {
   "slug": "navy-free-plan-suspended",
-  "title": "Free plan suspended by the provider",
+  "title": "Бесплатный план приостановлен провайдером",
   "severity": "warning",
-  "body": "On September 18, 2026 every NavyAI route answered 403 \"The Free plan is temporarily disabled due to abuse. You can purchase a plan at https://api.navy/dashboard/billing to continue using the API.\" on a valid free key. Separately, 52 of the 69 catalog ids now carry non-zero prompt and completion prices in NavyAI\\'s own model list, so most of them would not be free even if the plan were re-opened. All rows stay disabled until the free plan returns AND the pricing reads zero.",
+  "body": "18 сентября 2026 каждый маршрут NavyAI отвечал 403 «The Free plan is temporarily disabled due to abuse. You can purchase a plan at https://api.navy/dashboard/billing to continue using the API.» на валидном бесплатном ключе. Отдельно 52 из 69 id каталога теперь имеют ненулевые цены промпта и завершения в собственном списке моделей NavyAI, так что большинство из них не были бы бесплатными, даже если бы план снова открыли. Все строки остаются отключёнными, пока бесплатный план не вернётся И цены не станут нулевыми.",
   "targets": []
  },
  {
   "slug": "experiential-card-verification-required",
-  "title": "$1 card verification gates the monthly pool",
+  "title": "$1 верификация картой открывает месячный пул",
   "severity": "warning",
-  "body": "On September 15, 2026 every Experiential Labs completion returned 429 card_required: \"Complete the $1 card verification to spend platform credits\", including the ordinary 500-credit monthly pool. The catalog\\'s no-card rule therefore disables these rows until the account is verified or the gate is lifted.",
+  "body": "15 сентября 2026 каждое завершение Experiential Labs возвращало 429 card_required: «Complete the $1 card verification to spend platform credits», включая обычный месячный пул на 500 кредитов. Поэтому правило каталога «без карты» отключает эти строки, пока аккаунт не верифицирован или барьер не снят.",
   "targets": []
  },
  {
   "slug": "orcarouter-github-link-required",
-  "title": "Free routes need a linked GitHub account",
+  "title": "Бесплатным маршрутам нужен привязанный аккаунт GitHub",
   "severity": "warning",
-  "body": "OrcaRouter moved to api.orcarouter.ai and now returns 429 err_free_access_denied (\"Link a GitHub account\") on free routes for accounts without a linked GitHub identity. Rows are disabled until the account is linked. qwen/qwen3.8-27b-free was removed from the roster.",
+  "body": "OrcaRouter переехал на api.orcarouter.ai и теперь возвращает 429 err_free_access_denied («Link a GitHub account») на бесплатных маршрутах для аккаунтов без привязанной личности GitHub. Строки отключены, пока аккаунт не привязан. qwen/qwen3.8-27b-free удалён из состава.",
   "targets": []
  },
  {
   "slug": "mistral-free-plan-zero-cap",
-  "title": "Free plan caps this model at 0 requests per minute",
+  "title": "Бесплатный план ограничивает эту модель 0 запросами в минуту",
   "severity": "warning",
-  "body": "On September 15, 2026 the Free-plan key returned x-ratelimit-limit-req-minute: 0 for this model on every attempt over 30 minutes, while Codestral, Ministral and Voxtral routes served at 30 to 750 RPM. The row is disabled until Mistral includes the model in the Free plan again. Retired Magistral and Medium 3 rows were removed.",
+  "body": "15 сентября 2026 ключ бесплатного плана возвращал x-ratelimit-limit-req-minute: 0 для этой модели при каждой попытке в течение 30 минут, тогда как маршруты Codestral, Ministral и Voxtral обслуживались на 30–750 RPM. Строка отключена, пока Mistral снова не включит модель в бесплатный план. Удалённые строки Magistral и Medium 3 убраны.",
   "targets": []
  },
  {
   "slug": "sail-qwen36-flex-only",
-  "title": "Only the flex completion window is offered",
+  "title": "Предлагается только окно flex-завершения",
   "severity": "info",
-  "body": "Sail returns 400 \"supports: flex\" for this model even with completion_window=flex on the standard chat endpoint. Disabled until a working request shape is confirmed.",
+  "body": "Sail возвращает 400 «supports: flex» для этой модели даже с completion_window=flex на стандартном эндпоинте чата. Отключено до подтверждения рабочей формы запроса.",
   "targets": []
  },
  {
   "slug": "lucidity-shared-daily-free",
-  "title": "Shared daily free-model requests; open/* routes are aliases",
+  "title": "Общие дневные запросы бесплатных моделей; маршруты open/* — псевдонимы",
   "severity": "warning",
-  "body": "Lucidity Composite grants 250 free-model requests per day per account with no card. Only the four listed routes returned the requested model in the September 15 live test. Every open/* route (DeepSeek, Kimi, Llama, Nemotron, Gemma, GPT-OSS, Granite, Inkling) silently returned synth-2.5-preview roleplay text and is excluded. The two synth routes are Lucidity\\'s own model and identify inconsistently. A 429 \"Free, subscription, and BYOK\" error is the shared free cap, not a per-model limit.",
+  "body": "Lucidity Composite даёт 250 запросов к бесплатным моделям в день на аккаунт без карты. Только четыре перечисленных маршрута вернули запрошенную модель в живом тесте 15 сентября. Каждый маршрут open/* (DeepSeek, Kimi, Llama, Nemotron, Gemma, GPT-OSS, Granite, Inkling) молча возвращал текст ролевой игры synth-2.5-preview и исключён. Два маршрута synth — собственная модель Lucidity, и она идентифицируется непоследовательно. Ошибка 429 «Free, subscription, and BYOK» — это общий бесплатный лимит, а не лимит на модель.",
   "targets": []
  },
  {
   "slug": "zen-free-client-locked",
   "title": "",
   "severity": "warning",
-  "body": "On September 17, 2026 every free Zen model answered 403 FreeTierError (\"OpenCode\\'s free tier can only be used from within OpenCode\") on a valid key, with or without the OpenCode client headers, and deepseek-v4-flash-free answered 400 \"Model is unavailable\". The rows are disabled until OpenCode opens the free roster to API clients again.",
+  "body": "17 сентября 2026 каждая бесплатная модель Zen отвечала 403 FreeTierError («OpenCode's free tier can only be used from within OpenCode») на валидном ключе, с заголовками клиента OpenCode или без них, а deepseek-v4-flash-free отвечала 400 «Model is unavailable». Строки отключены, пока OpenCode снова не откроет бесплатный состав для API-клиентов.",
   "targets": []
  },
  {
   "slug": "reka-prepaid-credits",
-  "title": "New accounts need prepaid credits",
+  "title": "Новым аккаунтам нужны предоплаченные кредиты",
   "severity": "warning",
-  "body": "Reka\\'s FAQ now says to add credits before making requests, and a $0 balance returns P001 Insufficient Balance. Accounts that still hold credit keep working: reka-flash-3 and reka-edge-2603 answered 200 on September 17, 2026. The old reka-flash id returns 404 \"Unknown chat model\" and is disabled.",
+  "body": "FAQ Reka теперь говорит добавить кредиты перед запросами, а баланс $0 возвращает P001 Insufficient Balance. Аккаунты, у которых ещё есть кредит, продолжают работать: reka-flash-3 и reka-edge-2603 ответили 200 17 сентября 2026. Старый id reka-flash возвращает 404 «Unknown chat model» и отключён.",
   "targets": []
  },
  {
   "slug": "nvidia-route-hangs",
-  "title": "NVIDIA almost never answers this model",
+  "title": "NVIDIA почти никогда не отвечает этой моделью",
   "severity": "warning",
-  "body": "Over the 14 days to September 17, 2026 this route answered 1 of 15 attempts (Kimi K3) and 1 of 10 (DeepSeek V4 Flash 0731) on a valid key. The rest hung for 40 to 180 seconds until timeout, and direct calls hung past 240 seconds. The rows are disabled so auto routing stops spending its failover budget on them.",
+  "body": "За 14 дней до 17 сентября 2026 этот маршрут ответил 1 раз из 15 попыток (Kimi K3) и 1 из 10 (DeepSeek V4 Flash 0731) на валидном ключе. Остальные зависали на 40–180 секунд до таймаута, а прямые вызовы зависали свыше 240 секунд. Строки отключены, чтобы автомаршрутизация перестала тратить на них бюджет failover.",
   "targets": []
  },
  {
   "slug": "hf-monthly-credits-exhausted",
-  "title": "Monthly included credits run out",
+  "title": "Месячные включённые кредиты заканчиваются",
   "severity": "info",
-  "body": "HuggingFace meters Inference Providers in dollars, not tokens: free accounts get $0.10 credited every month. When it is spent every route answers 402 \"You have depleted your monthly included credits\", as happened during the September 18, 2026 audit. This is a spent-wallet state, not a dead route, and it clears when the monthly grant renews. Rows are kept enabled and the router should treat 402 here as a provider-level cooldown to the start of next month rather than a per-model failure.",
+  "body": "HuggingFace измеряет Inference Providers в долларах, а не в токенах: бесплатные аккаунты получают $0.10 каждый месяц. Когда он потрачен, каждый маршрут отвечает 402 «You have depleted your monthly included credits», как случилось во время аудита 18 сентября 2026. Это состояние исчерпанного кошелька, а не мёртвый маршрут, и оно снимается при обновлении месячного гранта. Строки оставлены включёнными, и роутер должен трактовать 402 здесь как cooldown уровня провайдера до начала следующего месяца, а не как сбой на модель.",
   "targets": []
  },
  {
   "slug": "orcarouter-aged-github-gate",
-  "title": "Free models need an aged GitHub account",
+  "title": "Бесплатным моделям нужен «старый» аккаунт GitHub",
   "severity": "warning",
-  "body": "OrcaRouter free routes answered 429 \"Free models are not available to this account yet. They require the workspace owner to link a GitHub account that has been registered for some time\" on September 18, 2026. The free package is live and the ids are real, but this account cannot reach it, so the rows stay disabled. Note also that OrcaRouter silently drops a free id from an extra_body.models fallback chain, and returns its prompt-length rejection as a non-retryable 400 rather than a 429.",
+  "body": "Бесплатные маршруты OrcaRouter отвечали 429 «Free models are not available to this account yet. They require the workspace owner to link a GitHub account that has been registered for some time» 18 сентября 2026. Бесплатный пакет живой, и id реальны, но этот аккаунт не может до него добраться, поэтому строки остаются отключёнными. Отметим также, что OrcaRouter молча отбрасывает бесплатный id из цепочки fallback extra_body.models и возвращает своё отклонение длины промпта как не-повторяемый 400, а не 429.",
   "targets": []
  },
  {
   "slug": "lucidity-open-routes-substitute",
-  "title": "open/* routes serve a different model",
+  "title": "Маршруты open/* отдают другую модель",
   "severity": "warning",
-  "body": "Re-confirmed on September 18, 2026: every Lucidity open/* route requested (DeepSeek V4 Flash 0731, Kimi K2.6, Llama 3.3 70B, Nemotron 3 Super and Ultra, Mixtral 8x22B) returned HTTP 200 whose response model field read synth-2.5-preview, with roleplay text. They are not the advertised models and must not be added. Free traffic is also capped at 5 requests per minute per account, returned as a 429 naming free, subscription and BYOK together.",
+  "body": "Повторно подтверждено 18 сентября 2026: каждый запрошенный маршрут Lucidity open/* (DeepSeek V4 Flash 0731, Kimi K2.6, Llama 3.3 70B, Nemotron 3 Super и Ultra, Mixtral 8x22B) вернул HTTP 200, чьё поле модели ответа содержало synth-2.5-preview, с текстом ролевой игры. Это не заявленные модели, и их нельзя добавлять. Бесплатный трафик также ограничен 5 запросами в минуту на аккаунт, возвращаемыми как 429 с упоминанием free, subscription и BYOK вместе.",
   "targets": []
  },
  {
   "slug": "hf-router-no-enabled-provider-2026-09-21",
-  "title": "No inference provider serves this model",
+  "title": "Ни один inference-провайдер не обслуживает эту модель",
   "severity": "warning",
-  "body": "Key-tested on September 21, 2026: the HuggingFace router answered these ids with \"The requested model is not supported by any provider you have enabled\". They are catalogued on the Hub but no Inference Provider serves them, so the route cannot succeed for any account. Separately, the router meters dollars against a $0.10 monthly included credit, not tokens; when that credit is spent every other row returns 402 until the monthly reset.",
+  "body": "Проверено ключом 21 сентября 2026: роутер HuggingFace отвечал на эти id «The requested model is not supported by any provider you have enabled». Они есть в каталоге Hub, но ни один Inference Provider их не обслуживает, поэтому маршрут не может сработать ни для какого аккаунта. Отдельно роутер измеряет доллары против включённого месячного кредита $0.10, а не токены; когда этот кредит потрачен, каждая другая строка возвращает 402 до месячного сброса.",
   "targets": []
  },
  {
   "slug": "pollinations-pollen-priced-2026-09-21",
-  "title": "No longer zero-pollen",
+  "title": "Больше не нулевой Pollen",
   "severity": "warning",
-  "body": "Key-tested on September 21, 2026 against gen.pollinations.ai, the live API. openai-fast now carries prompt and completion pollen rates and resolves to the paid upstream gpt-5-nano-2025-08-07; z-ai/glm-5.3-flash and deepseek/deepseek-v4.1-flash are likewise pollen-priced. community/NamanSoni78/opus-5-max and community/NamanSoni78/gpt-5.4-nano are absent from the model list and answer 200 with zero completion tokens. The legacy text.pollinations.ai host is a one-model stub and must not be used to judge this provider.",
+  "body": "Проверено ключом 21 сентября 2026 против gen.pollinations.ai, живого API. openai-fast теперь несёт тарифы pollen за промпт и завершение и разрешается в платный апстрим gpt-5-nano-2025-08-07; z-ai/glm-5.3-flash и deepseek/deepseek-v4.1-flash также имеют цену в pollen. community/NamanSoni78/opus-5-max и community/NamanSoni78/gpt-5.4-nano отсутствуют в списке моделей и отвечают 200 с нулевыми токенами завершения. Устаревший хост text.pollinations.ai — заглушка на одну модель, и его нельзя использовать для оценки этого провайдера.",
   "targets": []
  },
  {
   "slug": "lucidity-synth-2-5-withdrawn-2026-09-21",
-  "title": "Route withdrawn upstream",
+  "title": "Маршрут отозван апстримом",
   "severity": "warning",
-  "body": "Key-tested on September 21, 2026: lucidityai/synth-2.5-pro:free and lucidityai/synth-2.5-flash:free return 404 upstream_rejected with the message Unknown model \"synth-2.5\" / \"synth-2.5-preview\". The models behind Lucidity\\'s own branded routes are gone.",
+  "body": "Проверено ключом 21 сентября 2026: lucidityai/synth-2.5-pro:free и lucidityai/synth-2.5-flash:free возвращают 404 upstream_rejected с сообщением Unknown model «synth-2.5» / «synth-2.5-preview». Модели за собственными брендированными маршрутами Lucidity исчезли.",
   "targets": []
  },
  {
   "slug": "nvidia-flux-not-on-nim-2026-09-21",
-  "title": "Image models are not on the NIM chat host",
+  "title": "Модели изображений не на чат-хосте NIM",
   "severity": "info",
-  "body": "Key-tested on September 21, 2026: black-forest-labs/flux.1-dev and flux.2-klein-4b return a bare 404 from integrate.api.nvidia.com. NVIDIA serves these from a different host, so they cannot be reached through the NIM OpenAI-compatible endpoint this catalog uses.",
+  "body": "Проверено ключом 21 сентября 2026: black-forest-labs/flux.1-dev и flux.2-klein-4b возвращают голый 404 от integrate.api.nvidia.com. NVIDIA обслуживает их с другого хоста, поэтому их нельзя достичь через OpenAI-совместимый эндпоинт NIM, который использует этот каталог.",
   "targets": []
  },
  {
   "slug": "deepseek-v4-flash-0731-free-withdrawn-2026-09-21",
-  "title": "Free route withdrawn, paid route remains",
+  "title": "Бесплатный маршрут отозван, платный остаётся",
   "severity": "warning",
-  "body": "Key-tested on September 21, 2026. OpenRouter answers deepseek/deepseek-v4-flash-0731:free with \"This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731\"; Kilo\\'s gateway no longer lists the :free id at all; and NVIDIA returns 410 Gone, \"the model has reached its end of life on 2026-09-21\". ModelScope is the remaining zero-cost route to these weights.",
+  "body": "Проверено ключом 21 сентября 2026. OpenRouter отвечает на deepseek/deepseek-v4-flash-0731:free «This model is unavailable for free. The paid version is available now - use this slug instead: deepseek/deepseek-v4-flash-0731»; шлюз Kilo больше вообще не перечисляет id :free; а NVIDIA возвращает 410 Gone, «the model has reached its end of life on 2026-09-21». ModelScope — оставшийся маршрут с нулевой стоимостью к этим весам.",
   "targets": []
  },
  {
   "slug": "mistral-voxtral-tts-id-2026-09-21",
-  "title": "Model id does not exist",
+  "title": "Id модели не существует",
   "severity": "warning",
-  "body": "Key-tested on September 21, 2026: Mistral answers voxtral-mini-tts-2603 with 400 invalid_model. The TTS model is published as voxtral-tts-26-03. A replacement row should be added under the correct id rather than this one re-enabled.",
+  "body": "Проверено ключом 21 сентября 2026: Mistral отвечает на voxtral-mini-tts-2603 ошибкой 400 invalid_model. Модель TTS опубликована как voxtral-tts-26-03. Следует добавить строку-замену под правильным id, а не включать эту заново.",
   "targets": []
  },
  {
   "slug": "ovh-sdxl-withdrawn-2026-09-21",
-  "title": "Route withdrawn upstream",
+  "title": "Маршрут отозван апстримом",
   "severity": "info",
-  "body": "Key-tested on September 21, 2026: OVH answers stable-diffusion-xl-base-v10 with model_not_found. Separately, only nine models on OVH AI Endpoints are priced at €0; the rest are reachable solely through the anonymous two-requests-per-minute-per-IP path.",
+  "body": "Проверено ключом 21 сентября 2026: OVH отвечает на stable-diffusion-xl-base-v10 ошибкой model_not_found. Отдельно только девять моделей на OVH AI Endpoints имеют цену €0; остальные достижимы лишь через анонимный путь в два запроса в минуту на IP.",
   "targets": []
  },
  {
   "slug": "nara-stepfun-paid-2026-09-21",
-  "title": "Moved to a paid plan",
+  "title": "Переведён на платный план",
   "severity": "warning",
-  "body": "Key-tested on September 21, 2026: NaraRouter answers stepfun-3.7-flash with 402 payment_required, \"Insufficient credits. Please top up your balance.\" The route left the free plan.",
+  "body": "Проверено ключом 21 сентября 2026: NaraRouter отвечает на stepfun-3.7-flash ошибкой 402 payment_required, «Insufficient credits. Please top up your balance.» Маршрут покинул бесплатный план.",
   "targets": []
  },
  {
   "slug": "xkiro-lfm25-reasoning-room",
-  "title": "Allow room for reasoning",
+  "title": "Оставьте место для рассуждений",
   "severity": "info",
-  "body": "This route uses reasoning. A 128-token output budget returned empty content in the 2026-09-30 check; a retry with 768 returned a valid answer. Allow sufficient output tokens for reasoning and the final answer.",
+  "body": "Этот маршрут использует рассуждения. Бюджет вывода в 128 токенов вернул пустой контент в проверке 2026-09-30; повтор с 768 вернул корректный ответ. Оставляйте достаточно выходных токенов на рассуждения и финальный ответ.",
   "targets": []
  },
  {
   "slug": "openrouter-zero-price-oct04",
-  "title": "Zero-priced access, not monthly credits",
+  "title": "Доступ с нулевой ценой, а не месячные кредиты",
   "severity": "info",
-  "body": "Both routes returned matching-model text completions on October 4, 2026 with usage.cost=0. Shared provider rate limits still apply; free access is not a monthly cash grant and pricing may change. Ling first hit a temporary upstream rate limit and passed on retry. Tool and vision flags remain off until separately tested. See https://openrouter.ai/apodex/apodex-1.1-mini:free and https://openrouter.ai/inclusionai/ling-3.1-flash.",
+  "body": "Оба маршрута вернули текстовые завершения с совпадающей моделью 4 октября 2026 при usage.cost=0. Общие лимиты провайдера всё ещё применяются; бесплатный доступ — не месячный денежный грант, и цены могут меняться. Ling сначала попал на временный лимит апстрима и прошёл при повторе. Флаги инструментов и зрения остаются выключенными до отдельного теста. См. https://openrouter.ai/apodex/apodex-1.1-mini:free и https://openrouter.ai/inclusionai/ling-3.1-flash.",
   "targets": []
  },
  {
   "slug": "llmtr-laguna-xs-free-oct04",
-  "title": "Ongoing zero-price Poolside route",
+  "title": "Постоянный маршрут Poolside с нулевой ценой",
   "severity": "info",
-  "body": "LLMTR lists Laguna XS 2.1 at zero input/output/cache cost, without drawing on the account credit balance. Standard rate limits apply; there is no monthly token grant. A matching-model text completion passed on October 4, 2026 with a 1024-token output budget; tiny caps can produce reasoning without visible output. Poolside may use free-access prompts and completions to improve its products. Tool and vision flags remain off until separately tested. See https://llmtr.com/docs/en/gateway/poolside-laguna/.",
+  "body": "LLMTR перечисляет Laguna XS 2.1 с нулевой стоимостью входа/выхода/кэша, не расходуя баланс кредитов аккаунта. Применяются стандартные лимиты скорости; месячного гранта токенов нет. Текстовое завершение с совпадающей моделью прошло 4 октября 2026 с бюджетом вывода 1024 токена; крошечные лимиты могут дать рассуждения без видимого вывода. Poolside может использовать промпты и завершения свободного доступа для улучшения своих продуктов. Флаги инструментов и зрения остаются выключенными до отдельного теста. См. https://llmtr.com/docs/en/gateway/poolside-laguna/.",
   "targets": []
  },
  {
   "slug": "huggingface-free-credits-ended-20261007",
-  "title": "Free-account inference credits ended",
+  "title": "Кредиты генерации для бесплатных аккаунтов закончились",
   "severity": "warning",
-  "body": "Hugging Face now lists no included Inference Providers credits for Free accounts. The official documentation change merged October 7, 2026 (huggingface/hub-docs#2865). Routed inference requires purchased credits or a paid subscription; ZeroGPU Spaces are a separate service and do not fund these router endpoints. Existing records are retained but disabled. See https://huggingface.co/docs/inference-providers/pricing.",
+  "body": "Hugging Face теперь не перечисляет включённые кредиты Inference Providers для бесплатных аккаунтов. Изменение официальной документации влито 7 октября 2026 (huggingface/hub-docs#2865). Маршрутизируемая генерация требует купленных кредитов или платной подписки; ZeroGPU Spaces — отдельный сервис и не финансирует эти эндпоинты роутера. Существующие записи сохранены, но отключены. См. https://huggingface.co/docs/inference-providers/pricing.",
   "targets": []
  },
  {
   "slug": "electronhub-embedding-weekly-credit",
-  "title": "Embeddings share weekly free credits",
+  "title": "Эмбеддинги делят недельные бесплатные кредиты",
   "severity": "info",
-  "body": "ElectronHub Free provides $0.25/week shared across eligible chat and embedding models. These routes passed live adapter tests using free weekly credits. After that allowance is spent, stop or wait for renewal; purchased balance or paid top-ups are separate. Update FreeLLMAPI to a build with ElectronHub embedding support. See https://docs.electronhub.ai/billing/credits.",
+  "body": "ElectronHub Free предоставляет $0.25/неделю, общих для подходящих моделей чата и эмбеддингов. Эти маршруты прошли живые тесты адаптера с использованием бесплатных недельных кредитов. После исчерпания этого allowance остановитесь или дождитесь обновления; купленный баланс или платные пополнения отдельны. Обновите FreeLLMAPI до сборки с поддержкой эмбеддингов ElectronHub. См. https://docs.electronhub.ai/billing/credits.",
   "targets": []
  },
  {
   "slug": "nvidia-trial-oct15-evening",
-  "title": "Developer evaluation and data-use terms",
+  "title": "Условия для разработчиков и использования данных",
   "severity": "warning",
-  "body": "Ongoing zero-price hosted developer access, not a monthly credit grant or unrestricted production service. NVIDIA trial/prototyping and data-use terms apply. Do not submit personal or confidential data. Text completions with exact model identity passed on October 15, 2026; tool and vision flags remain off until separately tested. Sources: https://build.nvidia.com/stepfun-ai/step-5-preview and https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+  "body": "Постоянный бесплатный хостинговый доступ для разработчиков с нулевой ценой, а не месячный грант кредитов или неограниченный продакшен-сервис. Применяются условия пробного/прототипного доступа и использования данных NVIDIA. Не отправляйте личные или конфиденциальные данные. Текстовые завершения с точной идентичностью модели прошли 15 октября 2026; флаги инструментов и зрения остаются выключенными до отдельного теста. Источники: https://build.nvidia.com/stepfun-ai/step-5-preview и https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
   "targets": []
  },
  {
   "slug": "llmtr-nemotron-daily-oct15",
-  "title": "Selected daily free route",
+  "title": "Избранный дневной бесплатный маршрут",
   "severity": "info",
-  "body": "This exact -free model is listed at zero input/output cost with a daily quota. This is not a provider-wide free credit balance; the paid sibling is not included. Exact-model text completion passed October 15, 2026; tool and vision flags remain off until separately tested. Source: https://llmtr.com/v1/models",
+  "body": "Эта точная модель -free указана с нулевой стоимостью входа/выхода и дневной квотой. Это не общий бесплатный кредитный баланс провайдера; платный «собрат» не включён. Текстовое завершение с точной моделью прошло 15 октября 2026; флаги инструментов и зрения остаются выключенными до отдельного теста. Источник: https://llmtr.com/v1/models",
   "targets": []
  },
  {
   "slug": "llmtr-embedding-free-oct15",
-  "title": "Zero-price embeddings and input data use",
+  "title": "Эмбеддинги с нулевой ценой и использование входных данных",
   "severity": "warning",
-  "body": "These exact routes are currently listed at zero input cost without a published expiry; they are not a monthly cash grant. Fixed vector dimensions were live-tested. LFM2.5 free successful requests may be retained for training: do not send sensitive or customer data. Requires the LLMTR embeddings adapter. Sources: https://llmtr.com/v1/models and https://llmtr.com/docs/en/gateway/embeddings/",
+  "body": "Эти точные маршруты сейчас указаны с нулевой стоимостью входа без опубликованного срока; это не месячный денежный грант. Фиксированные размерности векторов проверены вживую. Успешные запросы LFM2.5 free могут сохраняться для обучения: не отправляйте чувствительные или клиентские данные. Требуется адаптер эмбеддингов LLMTR. Источники: https://llmtr.com/v1/models и https://llmtr.com/docs/en/gateway/embeddings/",
   "targets": []
  },
  {
   "slug": "oct30-kenari-llama-3-3-70b-instruct-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 requests/day and 5 RPM shared on new accounts. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://kenari.id/en/docs/free-models",
+  "body": "50 запросов/день и 5 RPM общих на новых аккаунтах. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "oct30-kenari-qwen3-5-397b-a17b-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 requests/day and 5 RPM shared on new accounts. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://kenari.id/en/docs/free-models",
+  "body": "50 запросов/день и 5 RPM общих на новых аккаунтах. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "oct30-kenari-qwen3-6-27b-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 requests/day and 5 RPM shared on new accounts. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://kenari.id/en/docs/free-models",
+  "body": "50 запросов/день и 5 RPM общих на новых аккаунтах. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "oct30-kenari-qwen3-8-27b-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 requests/day and 5 RPM shared on new accounts. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://kenari.id/en/docs/free-models",
+  "body": "50 запросов/день и 5 RPM общих на новых аккаунтах. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "oct30-speka-mistralai-mistral-large-4-1t-a52b",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$1/month shared free-plan allowance. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://speka.me/pricing",
+  "body": "$1/мес общее allowance бесплатного плана. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://speka.me/pricing",
   "targets": []
  },
  {
   "slug": "oct30-speka-meta-llama-3-2-90b-vision-instruct",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$1/month shared free-plan allowance; text chat tested, vision not tested. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://speka.me/pricing",
+  "body": "$1/мес общее allowance бесплатного плана; чат протестирован, зрение не тестировалось. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://speka.me/pricing",
   "targets": []
  },
  {
   "slug": "oct30-mistral-mistral-large-4",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Free mode has included monthly API usage; amount and model caps depend on account. Do not assume the previous $10 figure.. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+  "body": "У бесплатного режима есть включённое месячное использование API; сумма и лимиты моделей зависят от аккаунта. Не предполагайте прежнюю цифру $10.. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://docs.mistral.ai/admin/billing-usage/usage-limits",
   "targets": []
  },
  {
   "slug": "oct30-nvidia-mistralai-mistral-large-4-1t-a52b",
-  "title": "Evaluation-only free access",
+  "title": "Бесплатный доступ только для оценки",
   "severity": "warning",
-  "body": "Rate-limited free development/evaluation endpoint; not a monthly credit grant or unrestricted production access. Text chat and streaming tested; model identity reported by provider, not independent weight verification. Verified 2026-10-30. https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b",
+  "body": "Эндпоинт разработки/оценки с ограничением скорости; не месячный грант кредитов и не неограниченный продакшен-доступ. Чат и потоковая передача протестированы; идентичность модели заявлена провайдером, а не независимой проверкой весов. Проверено 2026-10-30. https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b",
   "targets": []
  },
  {
   "slug": "oct30-cohere-embed-v5-0-fast",
-  "title": "Evaluation-only free access",
+  "title": "Бесплатный доступ только для оценки",
   "severity": "warning",
-  "body": "1,000 API calls/month shared trial/evaluation key; production is paid. Embeddings tested with semantic and dimension checks. Verified 2026-10-30. https://docs.cohere.com/docs/rate-limits",
+  "body": "1000 вызовов API/мес общий пробный/оценочный ключ; продакшен платный. Эмбеддинги протестированы с проверками семантики и размерности. Проверено 2026-10-30. https://docs.cohere.com/docs/rate-limits",
   "targets": []
  },
  {
   "slug": "oct30-cohere-embed-v5-0-pro",
-  "title": "Evaluation-only free access",
+  "title": "Бесплатный доступ только для оценки",
   "severity": "warning",
-  "body": "1,000 API calls/month shared trial/evaluation key; production is paid. Embeddings tested with semantic and dimension checks. Verified 2026-10-30. https://docs.cohere.com/docs/rate-limits",
+  "body": "1000 вызовов API/мес общий пробный/оценочный ключ; продакшен платный. Эмбеддинги протестированы с проверками семантики и размерности. Проверено 2026-10-30. https://docs.cohere.com/docs/rate-limits",
   "targets": []
  },
  {
   "slug": "oct30-jamai-ellm-qwen-qwen3-6-35b-a3b",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "3M ELLM chat tokens/month shared per organization. Text chat, normal and streaming; image/tool capabilities advertised, not tested Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+  "body": "3M токенов чата ELLM/мес общих на организацию. Чат текста, обычный и потоковый; возможности изображений/инструментов заявлены, не тестировались. Проверено 2026-10-30. https://www.jamaibase.com/pricing Вводите PAT и project ID отдельно в настройке провайдера. Оба обязательны; необработанный импорт/экспорт использует project_id:PAT. Сторонние платные модели исключены.",
   "targets": []
  },
  {
   "slug": "oct30-jamai-ellm-google-gemma-4-26b-a4b-it",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "3M ELLM chat tokens/month shared per organization. Text chat, normal and streaming; image/tool capabilities advertised, not tested Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+  "body": "3M токенов чата ELLM/мес общих на организацию. Чат текста, обычный и потоковый; возможности изображений/инструментов заявлены, не тестировались. Проверено 2026-10-30. https://www.jamaibase.com/pricing Вводите PAT и project ID отдельно в настройке провайдера. Оба обязательны; необработанный импорт/экспорт использует project_id:PAT. Сторонние платные модели исключены.",
   "targets": []
  },
  {
   "slug": "oct30-jamai-ellm-qwen-qwen-2-audio-7b",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "3M ELLM chat tokens/month shared per organization. Synthetic speech correctly transcribed through chat endpoint, normal and streaming Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+  "body": "3M токенов чата ELLM/мес общих на организацию. Синтетическая речь корректно распознана через эндпоинт чата, обычный и потоковый. Проверено 2026-10-30. https://www.jamaibase.com/pricing Вводите PAT и project ID отдельно в настройке провайдера. Оба обязательны; необработанный импорт/экспорт использует project_id:PAT. Сторонние платные модели исключены.",
   "targets": []
  },
  {
   "slug": "oct30-jamai-ellm-tencent-hunyuan-ocr",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "3M ELLM chat tokens/month shared per organization. Synthetic document correctly read, normal and streaming; specialist OCR, not general-purpose chat Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+  "body": "3M токенов чата ELLM/мес общих на организацию. Синтетический документ корректно прочитан, обычный и потоковый; специализированный OCR, а не чат общего назначения. Проверено 2026-10-30. https://www.jamaibase.com/pricing Вводите PAT и project ID отдельно в настройке провайдера. Оба обязательны; необработанный импорт/экспорт использует project_id:PAT. Сторонние платные модели исключены.",
   "targets": []
  },
  {
   "slug": "oct30-jamai-ellm-baai-bge-m3",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "4M ELLM embedding tokens/month shared per organization. Embeddings tested with semantic and dimension checks. Verified 2026-10-30. https://www.jamaibase.com/pricing Enter the PAT and project ID separately in provider setup. Both are required; raw import/export uses project_id:PAT. Third-party paid models are excluded.",
+  "body": "4M токенов эмбеддингов ELLM/мес общих на организацию. Эмбеддинги протестированы с проверками семантики и размерности. Проверено 2026-10-30. https://www.jamaibase.com/pricing Вводите PAT и project ID отдельно в настройке провайдера. Оба обязательны; необработанный импорт/экспорт использует project_id:PAT. Сторонние платные модели исключены.",
   "targets": []
  },
  {
   "slug": "oct31-router9-z-ai-glm-5-3",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Monthly free credits shared across the account. Text and streaming tested 2026-10-31; response identity is provider-reported, not independent weight verification. Live account headers reported a 10,000-credit allowance with separate rolling request caps. Account entitlements vary; no per-model credit pool. https://www.router9.com/docs/token-plan/credits",
+  "body": "Месячные бесплатные кредиты, общие на аккаунт. Текст и потоковая передача протестированы 2026-10-31; идентичность ответа заявлена провайдером, а не независимой проверкой весов. Живые заголовки аккаунта сообщили allowance в 10 000 кредитов с отдельными скользящими лимитами запросов. Права аккаунта варьируются; пула кредитов на модель нет. https://www.router9.com/docs/token-plan/credits",
   "targets": []
  },
  {
   "slug": "oct31-router9-qwen-qwen3-8-flash",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Monthly free credits shared across the account. Text and streaming tested 2026-10-31; response identity is provider-reported, not independent weight verification. Live account headers reported a 10,000-credit allowance with separate rolling request caps. Account entitlements vary; no per-model credit pool. https://www.router9.com/docs/token-plan/credits",
+  "body": "Месячные бесплатные кредиты, общие на аккаунт. Текст и потоковая передача протестированы 2026-10-31; идентичность ответа заявлена провайдером, а не независимой проверкой весов. Живые заголовки аккаунта сообщили allowance в 10 000 кредитов с отдельными скользящими лимитами запросов. Права аккаунта варьируются; пула кредитов на модель нет. https://www.router9.com/docs/token-plan/credits",
   "targets": []
  },
  {
   "slug": "oct31-nabh-gpt-oss-20b",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 credits/month shared (1 credit = INR 1). Text and streaming tested 2026-10-31; response identity is provider-reported, not independent weight verification. No card required. Only GPT OSS 20B is included on the Free plan; other listed models may require paid plans. https://nabh.cloud/docs/pricing/",
+  "body": "50 кредитов/мес общих (1 кредит = 1 INR). Текст и потоковая передача протестированы 2026-10-31; идентичность ответа заявлена провайдером, а не независимой проверкой весов. Карта не требуется. На бесплатном плане включён только GPT OSS 20B; другие перечисленные модели могут требовать платных планов. https://nabh.cloud/docs/pricing/",
   "targets": []
  },
  {
   "slug": "nov01-media-freeai-melotts",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+  "body": "30 000 общих внутренних токенов/день; 1000 API-запросов/мес. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://free.ai/api/",
   "targets": []
  },
  {
   "slug": "nov01-media-freeai-chatterbox",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+  "body": "30 000 общих внутренних токенов/день; 1000 API-запросов/мес. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://free.ai/api/",
   "targets": []
  },
  {
   "slug": "nov01-media-freeai-qwen3-tts",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+  "body": "30 000 общих внутренних токенов/день; 1000 API-запросов/мес. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://free.ai/api/",
   "targets": []
  },
  {
   "slug": "nov01-media-freeai-vibevoice",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "30,000 shared internal tokens/day; 1,000 API requests/month. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+  "body": "30 000 общих внутренних токенов/день; 1000 API-запросов/мес. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://free.ai/api/",
   "targets": []
  },
  {
   "slug": "nov01-media-freeai-whisper",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Same shared Free.ai allowance; not an additional grant. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://free.ai/api/",
+  "body": "То же общее allowance Free.ai; не дополнительный грант. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://free.ai/api/",
   "targets": []
  },
  {
   "slug": "nov01-media-ovh-nvr-tts-en-us",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Ongoing free, keyless endpoints; anonymous rate limits apply. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
+  "body": "Постоянные бесплатные эндпоинты без ключа; применяются анонимные лимиты. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
   "targets": []
  },
  {
   "slug": "nov01-media-ovh-nvr-tts-de-de",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Ongoing free, keyless endpoints; anonymous rate limits apply. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
+  "body": "Постоянные бесплатные эндпоинты без ключа; применяются анонимные лимиты. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
   "targets": []
  },
  {
   "slug": "nov01-media-ovh-nvr-tts-es-es",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Ongoing free, keyless endpoints; anonymous rate limits apply. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
+  "body": "Постоянные бесплатные эндпоинты без ключа; применяются анонимные лимиты. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
   "targets": []
  },
  {
   "slug": "nov01-media-ovh-nvr-tts-it-it",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Ongoing free, keyless endpoints; anonymous rate limits apply. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
+  "body": "Постоянные бесплатные эндпоинты без ключа; применяются анонимные лимиты. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://www.ovhcloud.com/en-gb/public-cloud/ai-endpoints/catalog/",
   "targets": []
  },
  {
   "slug": "nov01-media-google-gemini-3-5-transcribe",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Ongoing Gemini API free-tier quota; account limits apply. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://ai.google.dev/gemini-api/docs/pricing",
+  "body": "Постоянная квота бесплатного тарифа Gemini API; применяются лимиты аккаунта. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://ai.google.dev/gemini-api/docs/pricing",
   "targets": []
  },
  {
   "slug": "nov01-media-mistral-voxtral-mini-tts-3-0",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Free mode included monthly usage; account-specific limits, not a universal $10 grant. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.mistral.ai/admin/billing-usage/usage-limits",
+  "body": "Бесплатный режим с включённым месячным использованием; лимиты зависят от аккаунта, а не универсальный грант $10. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://docs.mistral.ai/admin/billing-usage/usage-limits",
   "targets": []
  },
  {
   "slug": "nov01-media-electronhub-gpt-4o-mini-tts",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.25/week shared free credits; test account had no purchased balance. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://docs.electronhub.ai/billing/credits",
+  "body": "$0.25/неделю общих бесплатных кредитов; у тестового аккаунта не было купленного баланса. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://docs.electronhub.ai/billing/credits",
   "targets": []
  },
  {
   "slug": "nov01-media-novai-cogvideox-flash",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Five free video generations/day within ten shared free-model calls/day; no card or top-up. Resets 00:00 UTC+8. Watermarked on never-topped-up accounts.. Live tested 2026-11-01. Model entries share the provider allowance; they do not each grant separate credits. https://www.aiapi-pro.com/free/index.html",
+  "body": "Пять бесплатных генераций видео/день в рамках десяти общих вызовов бесплатных моделей/день; без карты и пополнений. Сброс в 00:00 UTC+8. Водяной знак на аккаунтах, никогда не пополнявшихся.. Проверено вживую 2026-11-01. Записи моделей делят allowance провайдера; они не дают отдельных кредитов каждая. https://www.aiapi-pro.com/free/index.html",
   "targets": []
  },
  {
   "slug": "nov02-novai-glm-4.6v-flash",
-  "title": "Shared daily free allowance",
+  "title": "Общее дневное бесплатное allowance",
   "severity": "info",
-  "body": "10 free-model calls per day shared across NovAI free models, 5 RPM; resets at 00:00 UTC+8. Chat and streaming tested 2026-11-02. Vision and tools are not enabled until tested. https://www.aiapi-pro.com/free/index.html",
+  "body": "10 вызовов бесплатных моделей в день, общих для бесплатных моделей NovAI, 5 RPM; сброс в 00:00 UTC+8. Чат и потоковая передача протестированы 2026-11-02. Зрение и инструменты не включены до тестов. https://www.aiapi-pro.com/free/index.html",
   "targets": []
  },
  {
   "slug": "nov02-novai-glm-4.1v-thinking-flash",
-  "title": "Shared daily free allowance",
+  "title": "Общее дневное бесплатное allowance",
   "severity": "info",
-  "body": "10 free-model calls per day shared across NovAI free models, 5 RPM; resets at 00:00 UTC+8. Chat and streaming tested 2026-11-02. Vision and tools are not enabled until tested. https://www.aiapi-pro.com/free/index.html",
+  "body": "10 вызовов бесплатных моделей в день, общих для бесплатных моделей NovAI, 5 RPM; сброс в 00:00 UTC+8. Чат и потоковая передача протестированы 2026-11-02. Зрение и инструменты не включены до тестов. https://www.aiapi-pro.com/free/index.html",
   "targets": []
  },
  {
   "slug": "nov03-blaze-free-glm-5-3",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+  "body": "450 000 общих бесплатных токенов/день; сброс 00:00 UTC. Текст и потоковая передача протестированы 3 ноября 2026. Заявленная идентичность модели утверждена провайдером, а не независимой проверкой весов. Инструменты и зрение не включены без тестов. https://blazeapi.org/api/v1/models?all=1",
   "targets": []
  },
  {
   "slug": "nov03-blaze-free-glm-5-2",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+  "body": "450 000 общих бесплатных токенов/день; сброс 00:00 UTC. Текст и потоковая передача протестированы 3 ноября 2026. Заявленная идентичность модели утверждена провайдером, а не независимой проверкой весов. Инструменты и зрение не включены без тестов. https://blazeapi.org/api/v1/models?all=1",
   "targets": []
  },
  {
   "slug": "nov03-blaze-free-qwen3-8-max",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+  "body": "450 000 общих бесплатных токенов/день; сброс 00:00 UTC. Текст и потоковая передача протестированы 3 ноября 2026. Заявленная идентичность модели утверждена провайдером, а не независимой проверкой весов. Инструменты и зрение не включены без тестов. https://blazeapi.org/api/v1/models?all=1",
   "targets": []
  },
  {
   "slug": "nov03-blaze-free-claude-haiku-4-5",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "450,000 shared free tokens/day; resets 00:00 UTC. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://blazeapi.org/api/v1/models?all=1",
+  "body": "450 000 общих бесплатных токенов/день; сброс 00:00 UTC. Текст и потоковая передача протестированы 3 ноября 2026. Заявленная идентичность модели утверждена провайдером, а не независимой проверкой весов. Инструменты и зрение не включены без тестов. https://blazeapi.org/api/v1/models?all=1",
   "targets": []
  },
  {
   "slug": "nov03-routeway-minimax-m3-1-flash-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "200 shared free requests/day; 5 RPM. Text and streaming tested November 3, 2026. Reported model identity is provider asserted, not independent weight verification. Tools and vision are not enabled without tests. https://docs.routeway.ai/getting-started/rate-limits",
+  "body": "200 общих бесплатных запросов/день; 5 RPM. Текст и потоковая передача протестированы 3 ноября 2026. Заявленная идентичность модели утверждена провайдером, а не независимой проверкой весов. Инструменты и зрение не включены без тестов. https://docs.routeway.ai/getting-started/rate-limits",
   "targets": []
  },
  {
   "slug": "nov03-novai-cogview-3-flash",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "10 shared free-model calls/day; resets 00:00 UTC+8. Image generation tested through the app adapter November 3, 2026. One 1024x1024 image per request; output is validated and normalized to PNG base64. Requires app v0.16.18 or newer. https://www.aiapi-pro.com/free/index.html",
+  "body": "10 общих вызовов бесплатных моделей/день; сброс 00:00 UTC+8. Генерация изображений протестирована через адаптер приложения 3 ноября 2026. Одно изображение 1024x1024 на запрос; вывод проверяется и нормализуется в PNG base64. Требуется приложение v0.16.18 или новее. https://www.aiapi-pro.com/free/index.html",
   "targets": []
  },
  {
   "slug": "freeinference-shared-daily-research-quota",
-  "title": "Research service: requests logged; shared daily quota",
+  "title": "Исследовательский сервис: запросы логируются; общая дневная квота",
   "severity": "warning",
-  "body": "Free research/education API without a card. Chat and embeddings share an account quota that resets at 00:00 UTC; the provider does not publish a fixed quota amount. Access may require administrator approval. Prompts and responses are logged for research, and anonymized data may be published: do not submit sensitive data. Text chat, streaming and 1024-dimensional BGE-M3 embeddings were tested through the app adapter on November 4, 2026. Returned identity is provider asserted, not independent weight verification. Requires app v0.16.19 or newer. https://doc.freeinference.org/agents https://freeinference.org/terms",
+  "body": "Бесплатный исследовательский/образовательный API без карты. Чат и эмбеддинги делят квоту аккаунта, которая сбрасывается в 00:00 UTC; провайдер не публикует фиксированный размер квоты. Доступ может требовать одобрения администратора. Промпты и ответы логируются для исследований, а анонимизированные данные могут публиковаться: не отправляйте чувствительные данные. Текстовый чат, потоковая передача и эмбеддинги BGE-M3 размерности 1024 протестированы через адаптер приложения 4 ноября 2026. Возвращённая идентичность утверждена провайдером, а не независимой проверкой весов. Требуется приложение v0.16.19 или новее. https://doc.freeinference.org/agents https://freeinference.org/terms",
   "targets": []
  },
  {
   "slug": "freemodel-shared-monthly-byok",
-  "title": "Shared monthly allowance; personal BYOK",
+  "title": "Общее месячное allowance; личный BYOK",
   "severity": "warning",
-  "body": "FreeModel advertises 1M shared input/output tokens per month, no card; Telegram verification is required. This is one account allowance, not one grant per model. Keep the provider wallet unfunded for free-only use: a funded wallet can be charged after the free allowance. Rate-limit headers do not verify the monthly balance. Text and streaming tested November 5–6, 2026; identities and context sizes are provider asserted, not independently verified weights or long-context tests. Tools/vision remain untested and disabled. FreeModel may raise max_tokens below 2048 to 2048. Requires app v0.16.20+. Custom clients are documented, but terms restrict resale and competing gateways; this personal BYOK integration does not establish provider permission for shared/commercial gateway use. https://freemodel.in/free-ai-api https://freemodel.in/docs/coding-agents https://freemodel.in/terms",
+  "body": "FreeModel заявляет 1M общих входных/выходных токенов в месяц, без карты; требуется верификация в Telegram. Это одно allowance аккаунта, а не грант на модель. Держите кошелёк провайдера нефинансируемым для использования только бесплатно: с профинансированного кошелька могут списать после бесплатного allowance. Заголовки лимитов не подтверждают месячный баланс. Текст и потоковая передача протестированы 5–6 ноября 2026; идентичности и размеры контекста заявлены провайдером, а не независимо проверенные веса или тесты длинного контекста. Инструменты/зрение остаются непротестированными и отключёнными. FreeModel может поднимать max_tokens ниже 2048 до 2048. Требуется приложение v0.16.20+. Кастомные клиенты документированы, но условия ограничивают перепродажу и конкурирующие шлюзы; эта личная интеграция BYOK не устанавливает разрешение провайдера на общее/коммерческое использование шлюза. https://freemodel.in/free-ai-api https://freemodel.in/docs/coding-agents https://freemodel.in/terms",
   "targets": []
  },
  {
   "slug": "kenari-nov06-renewable-free",
-  "title": "Shared renewable daily allowance",
+  "title": "Общее возобновляемое дневное allowance",
   "severity": "info",
-  "body": "These explicit :free routes share 50 successful requests/day and 5 RPM on a new account, with no top-up required. Text and streaming tested November 5, 2026. Model identities and context sizes are provider asserted; tools/vision are not enabled without tests. https://kenari.id/en/docs/free-models",
+  "body": "Эти явные маршруты :free делят 50 успешных запросов/день и 5 RPM на новом аккаунте, без пополнения. Текст и потоковая передача протестированы 5 ноября 2026. Идентичности моделей и размеры контекста заявлены провайдером; инструменты/зрение не включены без тестов. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "nov07-freeinference-deepseek-v4-flash",
-  "title": "Research service: logged requests; shared daily quota",
+  "title": "Исследовательский сервис: логируемые запросы; общая дневная квота",
   "severity": "warning",
-  "body": "Free research/education API. Shared account quota resets at 00:00 UTC; no fixed amount is published. Prompts and responses are logged for research and anonymized data may be published; do not send sensitive data. Access may require approval. Normal and streaming chat passed through the app adapter November 7, 2026. Returned identity and context are provider asserted, not independent weight or long-context verification. Tools and vision remain disabled without tests. Requires app v0.16.21+ for this DeepSeek route. https://doc.freeinference.org/agents https://freeinference.org/terms",
+  "body": "Бесплатный исследовательский/образовательный API. Общая квота аккаунта сбрасывается в 00:00 UTC; фиксированная сумма не публикуется. Промпты и ответы логируются для исследований, а анонимизированные данные могут публиковаться; не отправляйте чувствительные данные. Доступ может требовать одобрения. Обычный и потоковый чат прошли через адаптер приложения 7 ноября 2026. Возвращённые идентичность и контекст заявлены провайдером, а не независимой проверкой весов или длинного контекста. Инструменты и зрение остаются отключёнными без тестов. Требуется приложение v0.16.21+ для этого маршрута DeepSeek. https://doc.freeinference.org/agents https://freeinference.org/terms",
   "targets": []
  },
  {
   "slug": "nov07-kenari-muse-glimmer-30b-free",
-  "title": "Shared renewable daily allowance",
+  "title": "Общее возобновляемое дневное allowance",
   "severity": "info",
-  "body": "Explicit :free route with no balance or subscription required. Shares 50 successful requests/day and 5 RPM on a new account with other free models; not a separate allowance per model. Normal and streaming chat passed November 7, 2026. Identity and context are provider asserted; tools and vision remain disabled without tests. https://kenari.id/en/docs/free-models",
+  "body": "Явный маршрут :free без требуемого баланса или подписки. Делит 50 успешных запросов/день и 5 RPM на новом аккаунте с другими бесплатными моделями; не отдельное allowance на модель. Обычный и потоковый чат прошли 7 ноября 2026. Идентичность и контекст заявлены провайдером; инструменты и зрение остаются отключёнными без тестов. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "nov08-openrouter-liquid-lfm-3-1-7b-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Ongoing zero-price :free route; shared daily free-model quota. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://openrouter.ai/docs/api_reference/limits",
+  "body": "Постоянный маршрут :free с нулевой ценой; общая дневная квота бесплатных моделей. Обычные и потоковые текстовые тесты прошли 8 ноября 2026. Возможности инструментов, зрения и длинного контекста независимо не тестировались и остаются отключёнными. Заявленная провайдером идентичность не является независимой проверкой весов. Промпты/выводы бесплатного маршрута могут сохраняться или использоваться апстримом; ознакомьтесь с условиями данных. https://openrouter.ai/docs/api_reference/limits",
   "targets": []
  },
  {
   "slug": "nov08-kilo-liquid-lfm-3-1-7b-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "Keyless zero-price route; shared capacity and rate limits. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. Free-route prompts/outputs may be retained or used by the upstream; review data terms. https://kilo.ai/docs/gateway/usage-and-billing",
+  "body": "Маршрут с нулевой ценой без ключа; общая ёмкость и лимиты скорости. Обычные и потоковые текстовые тесты прошли 8 ноября 2026. Возможности инструментов, зрения и длинного контекста независимо не тестировались и остаются отключёнными. Заявленная провайдером идентичность не является независимой проверкой весов. Промпты/выводы бесплатного маршрута могут сохраняться или использоваться апстримом; ознакомьтесь с условиями данных. https://kilo.ai/docs/gateway/usage-and-billing",
   "targets": []
  },
  {
   "slug": "nov08-kenari-longcat-2-5-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. https://kenari.id/en/docs/free-models",
+  "body": "50 успешных бесплатных запросов/день общих; 5 RPM; без пополнения. Обычные и потоковые текстовые тесты прошли 8 ноября 2026. Возможности инструментов, зрения и длинного контекста независимо не тестировались и остаются отключёнными. Заявленная провайдером идентичность не является независимой проверкой весов. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "nov08-kenari-crouton-alpha-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. https://kenari.id/en/docs/free-models",
+  "body": "50 успешных бесплатных запросов/день общих; 5 RPM; без пополнения. Обычные и потоковые текстовые тесты прошли 8 ноября 2026. Возможности инструментов, зрения и длинного контекста независимо не тестировались и остаются отключёнными. Заявленная провайдером идентичность не является независимой проверкой весов. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "nov08-kenari-glm-4-6v-flash-free",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "50 successful free requests/day shared; 5 RPM; no top-up. Normal and streaming text tests passed November 8, 2026. Tools, vision and long-context capability are not independently tested and remain disabled. Provider-reported identity is not independent weight verification. https://kenari.id/en/docs/free-models",
+  "body": "50 успешных бесплатных запросов/день общих; 5 RPM; без пополнения. Обычные и потоковые текстовые тесты прошли 8 ноября 2026. Возможности инструментов, зрения и длинного контекста независимо не тестировались и остаются отключёнными. Заявленная провайдером идентичность не является независимой проверкой весов. https://kenari.id/en/docs/free-models",
   "targets": []
  },
  {
   "slug": "nov08-varosity-flux-3-klein",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. One tested square image; GPT Image Flare uses low quality. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Одно протестированное квадратное изображение; GPT Image Flare использует низкое качество. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-openai-tts-1",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. Tested native speech preset; standard voices map to native defaults. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Протестирован нативный голосовой пресет; стандартные голоса соответствуют нативным умолчаниям. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-qwen-image-3-0",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. One tested square image; GPT Image Flare uses low quality. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Одно протестированное квадратное изображение; GPT Image Flare использует низкое качество. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-elevenlabs-tts-v3",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. Tested native speech preset; standard voices map to native defaults. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Протестирован нативный голосовой пресет; стандартные голоса соответствуют нативным умолчаниям. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-grok-imagine-video",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. Tested preset: one-second landscape video with audio (7 cents), within shared daily grant. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Протестирован пресет: секундное горизонтальное видео со звуком (7 центов), в рамках общего дневного гранта. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-gpt-image-2-5-flare",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. One tested square image; GPT Image Flare uses low quality. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Одно протестированное квадратное изображение; GPT Image Flare использует низкое качество. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-fal-kokoro",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. Tested native speech preset; standard voices map to native defaults. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Протестирован нативный голосовой пресет; стандартные голоса соответствуют нативным умолчаниям. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-heygen-voice-turbo",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. Tested native speech preset; standard voices map to native defaults. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Протестирован нативный голосовой пресет; стандартные голоса соответствуют нативным умолчаниям. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-flux-2-pro",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. One tested square image; GPT Image Flare uses low quality. No paid BYOK fallback. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Одно протестированное квадратное изображение; GPT Image Flare использует низкое качество. Без платного fallback BYOK. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-varosity-lyria-2",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$0.10/day shared media credits after email verification; expires midnight UTC. Tested preset: 30-second instrumental music (10 cents), within shared daily grant. Requires app v0.16.22 or newer. Live tested 2026-11-07; grant renews on the documented schedule, not once per model. https://varosity.ai/pricing",
+  "body": "$0.10/день общих медиа-кредитов после подтверждения email; истекают в полночь UTC. Протестирован пресет: 30-секундная инструментальная музыка (10 центов), в рамках общего дневного гранта. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-07; грант обновляется по документированному расписанию, а не раз на модель. https://varosity.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-rime-coda",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$50/month shared across all Rime models; no card. WAV at 24 kHz; English; up to 1,000 characters. Standard OpenAI voice names map to a tested native voice. Requires app v0.16.22 or newer. Live tested 2026-11-08; grant renews on the documented schedule, not once per model. https://www.rime.ai/pricing",
+  "body": "$50/мес общих для всех моделей Rime; без карты. WAV 24 кГц; английский; до 1000 символов. Стандартные имена голосов OpenAI соответствуют протестированному нативному голосу. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-08; грант обновляется по документированному расписанию, а не раз на модель. https://www.rime.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-rime-mistv3",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$50/month shared across all Rime models; no card. WAV at 24 kHz; English; up to 1,000 characters. Standard OpenAI voice names map to a tested native voice. Requires app v0.16.22 or newer. Live tested 2026-11-08; grant renews on the documented schedule, not once per model. https://www.rime.ai/pricing",
+  "body": "$50/мес общих для всех моделей Rime; без карты. WAV 24 кГц; английский; до 1000 символов. Стандартные имена голосов OpenAI соответствуют протестированному нативному голосу. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-08; грант обновляется по документированному расписанию, а не раз на модель. https://www.rime.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov08-rime-rime-stt",
-  "title": "Shared renewable free allowance",
+  "title": "Общее возобновляемое бесплатное allowance",
   "severity": "info",
-  "body": "$50/month shared across all Rime models; no card. PCM16 WAV, mono/stereo, 8–48 kHz, normalized to native 16 kHz mono. English/Spanish; no native subtitle timestamps. rime-stt is a catalog slug, not a native model selector. Requires app v0.16.22 or newer. Live tested 2026-11-08; grant renews on the documented schedule, not once per model. https://www.rime.ai/pricing",
+  "body": "$50/мес общих для всех моделей Rime; без карты. PCM16 WAV, моно/стерео, 8–48 кГц, нормализуется до нативных 16 кГц моно. Английский/испанский; нативных временных меток субтитров нет. rime-stt — это slug каталога, а не нативный селектор модели. Требуется приложение v0.16.22 или новее. Проверено вживую 2026-11-08; грант обновляется по документированному расписанию, а не раз на модель. https://www.rime.ai/pricing",
   "targets": []
  },
  {
   "slug": "nov09-aihorde-koboldcpp-Rocinante-XL-16B-v1",
-  "title": "Renewable free access",
+  "title": "Возобновляемый бесплатный доступ",
   "severity": "info",
-  "body": "Ongoing community-provided free API; volunteer capacity, not monthly credits. Text completion and exact reported model identity tested November 9, 2026. Existing adapter emulates streaming after completion. Community fine-tune, not a new foundation model; volunteer queues vary. Tools, vision and context limits were not independently verified. https://aihorde.net/",
+  "body": "Постоянный бесплатный API, предоставляемый сообществом; ёмкость волонтёров, а не месячные кредиты. Текстовое завершение и точная заявленная идентичность модели протестированы 9 ноября 2026. Существующий адаптер эмулирует потоковую передачу после завершения. Общественный fine-tune, а не новая базовая модель; очереди волонтёров варьируются. Лимиты инструментов, зрения и контекста независимо не проверялись. https://aihorde.net/",
   "targets": []
  },
  {
   "slug": "nov09-aihorde-koboldcpp-debug-gemma-4-E2B-Queen-it-qat-q4-0-unquantized-i1-Q4-K-M",
-  "title": "Renewable free access",
+  "title": "Возобновляемый бесплатный доступ",
   "severity": "info",
-  "body": "Ongoing community-provided free API; volunteer capacity, not monthly credits. Text completion and exact reported model identity tested November 9, 2026. Existing adapter emulates streaming after completion. Community fine-tune, not a new foundation model; volunteer queues vary. Tools, vision and context limits were not independently verified. https://aihorde.net/",
+  "body": "Постоянный бесплатный API, предоставляемый сообществом; ёмкость волонтёров, а не месячные кредиты. Текстовое завершение и точная заявленная идентичность модели протестированы 9 ноября 2026. Существующий адаптер эмулирует потоковую передачу после завершения. Общественный fine-tune, а не новая базовая модель; очереди волонтёров варьируются. Лимиты инструментов, зрения и контекста независимо не проверялись. https://aihorde.net/",
   "targets": []
  },
  {
   "slug": "nov09-groq-canopylabs-orpheus-v1-english",
-  "title": "Renewable free access",
+  "title": "Возобновляемый бесплатный доступ",
   "severity": "info",
-  "body": "Shared recurring daily Groq Free-plan quota; not monthly cash credits. PCM16 WAV; maximum 200 characters. Standard voices map to troy. Requires organization-admin acceptance of model terms and app v0.16.23 or newer. Tested through the app router November 9, 2026. https://console.groq.com/docs/rate-limits",
+  "body": "Общая повторяющаяся дневная квота бесплатного плана Groq; не месячные денежные кредиты. PCM16 WAV; максимум 200 символов. Стандартные голоса соответствуют troy. Требуется принятие условий модели администратором организации и приложение v0.16.23 или новее. Протестировано через роутер приложения 9 ноября 2026. https://console.groq.com/docs/rate-limits",
   "targets": []
  },
  {
   "slug": "nov09-groq-canopylabs-orpheus-arabic-saudi",
-  "title": "Renewable free access",
+  "title": "Возобновляемый бесплатный доступ",
   "severity": "info",
-  "body": "Shared recurring daily Groq Free-plan quota; not monthly cash credits. PCM16 WAV; maximum 200 characters. Standard voices map to fahad. Requires organization-admin acceptance of model terms and app v0.16.23 or newer. Tested through the app router November 9, 2026. https://console.groq.com/docs/rate-limits",
+  "body": "Общая повторяющаяся дневная квота бесплатного плана Groq; не месячные денежные кредиты. PCM16 WAV; максимум 200 символов. Стандартные голоса соответствуют fahad. Требуется принятие условий модели администратором организации и приложение v0.16.23 или новее. Протестировано через роутер приложения 9 ноября 2026. https://console.groq.com/docs/rate-limits",
   "targets": []
  },
  {
   "slug": "nov10-powertokens-glm-4-7-flash",
-  "title": "Free zero-credit model; frequent overload 429s",
+  "title": "Бесплатная модель с нулевым кредитом; частые перегрузки 429",
   "severity": "info",
-  "body": "PowerTokens lists glm-4.7-flash at $0 / 1M input and output tokens (0 Credits); no RPM/RPD/TPD is published. Tested November 10, 2026 through the app router: non-streaming chat, streaming and tool calling all returned 200, in 3 to 18 s. Availability is low: PowerTokens often answers 429 code 1305 (\"temporarily overloaded\"; about 5 of 6 attempts during testing), which the router treats as an ordinary cooldown and skips, so treat it as an extra fallback rather than a primary route. Keys can be restricted per model in the PowerTokens dashboard: 403 token_model_forbidden means the key does not include glm-4.7-flash. Context window mirrors the upstream GLM-4.7 Flash model and was not long-context tested on PowerTokens. Requires app v0.16.24 or newer. https://www.powertokens.ai",
+  "body": "PowerTokens перечисляет glm-4.7-flash по $0 / 1M входных и выходных токенов (0 кредитов); RPM/RPD/TPD не публикуются. Протестировано 10 ноября 2026 через роутер приложения: не-потоковый чат, потоковая передача и вызов инструментов все вернули 200 за 3–18 с. Доступность низкая: PowerTokens часто отвечает 429 код 1305 («temporarily overloaded»; примерно 5 из 6 попыток во время тестирования), что роутер трактует как обычный cooldown и пропускает, так что считайте это дополнительным резервом, а не основным маршрутом. Ключи можно ограничивать по модели в дашборде PowerTokens: 403 token_model_forbidden означает, что ключ не включает glm-4.7-flash. Окно контекста повторяет апстрим-модель GLM-4.7 Flash и не тестировалось на длинный контекст на PowerTokens. Требуется приложение v0.16.24 или новее. https://www.powertokens.ai",
   "targets": []
  },
  {
   "slug": "nov11-freetts-personal-byok",
-  "title": "Personal local BYOK only; spoken watermark",
+  "title": "Только личный локальный BYOK; речевой водяной знак",
   "severity": "warning",
-  "body": "FreeTTS Free is for your own personal, non-commercial use with your own local API key. Do not resell or share raw generation access, repackage a competing TTS service, or remove the spoken watermark. The account allowance renews monthly without a card and is shared across voices and web/API use. November 11 live tests with Jenny and Sonia both reported chars_limit=15,000; the API FAQ also states 5,000/month, so the account response is authoritative for your key and this is not a second allowance. The keyless voice list does not validate credentials. MP3 only through this adapter; conservative 1,000-character plain-text request ceiling from the native API parameter docs. Default voice en-US-JennyNeural; en-GB-SoniaNeural also tested. neural-tts is the local adapter engine ID, not a separate provider model family per voice. Requires app v0.16.25 or newer. https://freetts.org/developers https://freetts.org/pricing https://freetts.org/terms",
+  "body": "FreeTTS Free предназначен для вашего личного некоммерческого использования с вашим собственным локальным API-ключом. Не перепродавайте и не делитесь сырым доступом к генерации, не переупаковывайте конкурирующий сервис TTS и не удаляйте речевой водяной знак. Allowance аккаунта обновляется ежемесячно без карты и общий для голосов и использования web/API. Живые тесты 11 ноября с Jenny и Sonia оба сообщили chars_limit=15 000; FAQ API также указывает 5000/мес, поэтому ответ аккаунта авторитетен для вашего ключа, и это не второе allowance. Список голосов без ключа не проверяет учётные данные. Через этот адаптер только MP3; консервативный потолок запроса в 1000 символов простого текста из документации нативных параметров API. Голос по умолчанию en-US-JennyNeural; en-GB-SoniaNeural также протестирован. neural-tts — id локального движка адаптера, а не отдельное семейство моделей провайдера по голосу. Требуется приложение v0.16.25 или новее. https://freetts.org/developers https://freetts.org/pricing https://freetts.org/terms",
   "targets": []
  }
 ]

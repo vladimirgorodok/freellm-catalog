@@ -60,6 +60,8 @@ data class BackupFile(
     val appVersion: String = "",
     val keys: List<SavedKey> = emptyList(),
     val customProviders: List<Provider> = emptyList(),
+    /** Catalog providers that need no key, optionally carried in the backup. */
+    val keylessProviders: List<Provider> = emptyList(),
 )
 
 @Serializable

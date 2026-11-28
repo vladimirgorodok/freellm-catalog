@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
@@ -47,6 +48,8 @@ import co.freellm.freeaikeys.ui.EmptyState
 import co.freellm.freeaikeys.ui.KeyDialog
 import co.freellm.freeaikeys.ui.ProviderAvatar
 import co.freellm.freeaikeys.ui.ProviderPickerDialog
+import co.freellm.freeaikeys.ui.SectionTitle
+import co.freellm.freeaikeys.ui.Tag
 import co.freellm.freeaikeys.ui.Util
 
 @Composable
@@ -98,24 +101,31 @@ fun KeysScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
                 singleLine = true,
             )
 
-            if (keys.isEmpty()) {
-                EmptyState(
-                    "🔑",
-                    "Пока нет ключей",
-                    "Добавьте ключ провайдера — он сохранится только на этом устройстве в зашифрованном виде.",
-                )
-            } else {
-                Text(
-                    "${filtered.size} ключей",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 20.dp, bottom = 4.dp),
-                )
-                LazyColumn(
-                    Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
+            val keylessProviders = remember(providers) {
+                providers.filter { it.keyless }.sortedBy { it.name.lowercase() }
+            }
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (keys.isEmpty()) {
+                    item {
+                        EmptyState(
+                            "🔑",
+                            "Пока нет ключей",
+                            "Добавьте ключ провайдера — он сохранится только на этом устройстве в зашифрованном виде.",
+                        )
+                    }
+                } else {
+                    item {
+                        Text(
+                            "${filtered.size} ключей",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 4.dp),
+                        )
+                    }
                     items(filtered, key = { it.id }) { key ->
                         val provider = providerMap[key.providerId]
                         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
@@ -153,7 +163,7 @@ fun KeysScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
                                 Spacer(Modifier.height(4.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                     IconButton(onClick = {
-                                        Util.copyToClipboard(context, "API key", key.value)
+                                        Util.copyToClipboard(context, "API-ключ", key.value)
                                         vm.emit("Ключ скопирован")
                                     }) { Icon(Icons.Rounded.ContentCopy, "Копировать", Modifier.height(20.dp)) }
                                     if (provider != null) {
@@ -173,6 +183,39 @@ fun KeysScreen(vm: AppViewModel, onOpenProvider: (String) -> Unit) {
                                             Icon(Icons.Rounded.Key, "Открыть провайдера", Modifier.height(20.dp))
                                         }
                                     }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (keylessProviders.isNotEmpty()) {
+                    item {
+                        SectionTitle("Всегда доступно (ключ не нужен)")
+                    }
+                    items(keylessProviders, key = { "keyless-" + it.id }) { p ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        ) {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                ProviderAvatar(p, size = 40.dp)
+                                Spacer(Modifier.width(12.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        p.name,
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                    Spacer(Modifier.height(4.dp))
+                                    Tag("Анонимный бесплатный тариф", MaterialTheme.colorScheme.tertiary)
+                                }
+                                IconButton(onClick = { onOpenProvider(p.id) }) {
+                                    Icon(Icons.Rounded.ChevronRight, "Открыть провайдера", Modifier.height(20.dp))
                                 }
                             }
                         }

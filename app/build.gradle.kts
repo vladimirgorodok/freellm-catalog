@@ -21,8 +21,8 @@ android {
         applicationId = "co.freellm.freeaikeys"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         vectorDrawables { useSupportLibrary = true }
         buildConfigField("String", "UPDATE_REPO", "\"vladimirgorodok/freellm-catalog\"")
         buildConfigField("String", "CATALOG_BASE_URL", "\"https://raw.githubusercontent.com/vladimirgorodok/freellm-catalog/main/catalog\"")
