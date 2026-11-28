@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- key ring -->
+    <path
+        android:pathData="M27,40 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0"
+        android:strokeColor="#34D399"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+    <!-- key shaft -->
+    <path
+        android:pathData="M50,50 L79,79"
+        android:strokeColor="#34D399"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+    <!-- teeth -->
+    <path
+        android:pathData="M63,63 L70,56"
+        android:strokeColor="#34D399"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M72,72 L79,65"
+        android:strokeColor="#34D399"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+    <!-- spark -->
+    <path
+        android:pathData="M79,29 l0,10 M74,34 l10,0"
+        android:strokeColor="#A7F3D0"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+</vector>
